@@ -45,7 +45,7 @@
 
       All over-bark stem volumes, merchantable heights, and -- optionally, when double-bark thickness parameters are provided -- under-bark wood volumes are derived in closed analytical form, eliminating the need for numerical integration. The model is parameterised for 13 European coniferous and broadleaved tree species or species groups (spruce, silver fir, Scots, eastern white, Swiss stone, and black pine, larch, Douglas fir, beech, oak, ash, maple, and poplar) using section-wise stem diameter data ($n = 38\,959$ trees in total).
 
-      Two operational calibration modes are supported: (i) a standard one-point mode requiring only total tree height and a continuous reference diameter (derived from diameter at breast height and total height), and (ii) an extended two-point mode incorporating an upper-stem diameter at $\qty{30}{\percent}$ of tree height ($d_{0.3H}$). In both modes, the taper curve passes strictly through all measured diameters. Across species, relative volume residual standard deviations range from $0.0615$ to $0.0961$ for one-point calibration and decrease substantially to a range of $0.0469$ to $0.0791$ when $d_{0.3H}$ is included.
+      Two operational calibration modes are supported: (i) a standard one-point mode requiring only total tree height and a continuous reference diameter (derived from diameter at breast height and total height), and (ii) an extended two-point mode incorporating an upper-stem diameter at $\qty{30}{\percent}$ of tree height ($d_{0.3H}$). In both modes, the taper curve passes strictly through all measured diameters. Across species, relative volume residual standard deviations on the felled-tree calibration dataset range from $0.0615$ to $0.0961$ for one-point calibration and decrease substantially to a range of $0.0469$ to $0.0791$ when $d_{0.3H}$ is included, though additional predictor measurement errors apply in standing-tree inventories.
 
       \vspace{0.5em}
       \noindent \textbf{Keywords:} taper equation, stem profile model, tree volume estimation, forest inventory, analytical volume integration, multi-point calibration, $C^1$ continuity, root flare, \textit{Picea abies}, \textit{Abies alba}, \textit{Pinus}, \textit{Larix decidua}, \textit{Pseudotsuga menziesii}, \textit{Fagus sylvatica}, \textit{Quercus}, \textit{Fraxinus}, \textit{Acer}, \textit{Populus tremula}.
@@ -170,7 +170,7 @@ The analytical profile also yields the true Hohenadl form factor $f_{0.1H} = V_{
 
 \section{Results}
 
-Across all 13 species, the one-point calibration ($H, d_r$) achieves relative volume residual standard deviations ($\sigma_{V,1}$) between $0.0615$ (\textit{Pinus strobus}) and $0.0961$ (\textit{Pinus cembra}), with mid-stem diameter standard deviations ($\sigma_{d03,1}$) between $0.0374$ and $0.0532$ (\cref{tab:coeffs_1pt}). Incorporating $d_{0.3H}$ via the dedicated two-point calibration (\cref{tab:coeffs_2pt}) reduces volumetric dispersion across almost all species, lowering $\sigma_{V,2}$ to $0.0469$--$0.0560$ in \textit{Populus tremula}, \textit{Pseudotsuga menziesii}, \textit{Larix decidua}, \textit{Pinus nigra}, \textit{Pinus sylvestris}, \textit{Pinus strobus}, and \textit{Picea abies}.
+Across all 13 species, evaluated against the section-wise felled-tree reference data, the one-point calibration ($H, d_r$) achieves relative volume residual standard deviations ($\sigma_{V,1}$) between $0.0615$ (\textit{Pinus strobus}) and $0.0961$ (\textit{Pinus cembra}), with mid-stem diameter standard deviations ($\sigma_{d03,1}$) between $0.0374$ and $0.0532$ (\cref{tab:coeffs_1pt}). Incorporating $d_{0.3H}$ via the dedicated two-point calibration (\cref{tab:coeffs_2pt}) reduces volumetric dispersion across almost all species, lowering $\sigma_{V,2}$ to $0.0469$--$0.0560$ in \textit{Populus tremula}, \textit{Pseudotsuga menziesii}, \textit{Larix decidua}, \textit{Pinus nigra}, \textit{Pinus sylvestris}, \textit{Pinus strobus}, and \textit{Picea abies}.
 
 Across tree heights from $0.2$ to $\qty{40}{m}$, the true Hohenadl form factor $f_{0.1H}$ transitions smoothly from juvenile dynamics to species-specific mature ranges between $0.44$ and $0.60$ (\cref{fig:form_factors_piab,fig:form_factors_others}). For very small seedlings ($H \to \qty{0.2}{m}$), as illustrated for \textit{Picea abies} (\cref{fig:form_factors_piab}), $f_{0.1H}$ rises steeply to $0.56$--$0.77$ because the finite apical bud diameter ($d_t > 0$) produces a nearly cylindrical upper shoot while basal root flare below $0.1H$ ($d(0) > d(0.1H)$) adds volume beyond the reference cylinder at $0.1H$; by contrast, the basal form factor $f_0$ remains strictly bounded below $1.0$ throughout. Furthermore, $f_{0.1H}$ exhibits low sensitivity to upper-stem slenderness $\text{HD}_{0.1H} = 0.9H / (d_{0.1H} - d_t)$ in broadleaves (except \textit{Fagus sylvatica}) and most pines, whereas pronounced buttress flare in stocky versus slender stems in conifers such as \textit{Picea abies}, \textit{Abies alba}, and \textit{Larix decidua} produces a biologically consistent stratification (\cref{fig:form_factors_others}).
 
@@ -246,6 +246,7 @@ PoTr & -0.9340 & -0.0716 & -0.0928 & -0.0336 & 0.0469 \\
 \end{figure*}
 
 \subsection{Worked Example}
+\label{sec:worked_example}
 
 To illustrate the step-by-step application of the model, consider a Norway spruce (\textit{Picea abies}, \texttt{PiAb}) with total height $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, and an optional upper-stem diameter $d_{0.3H} = \qty{26.8}{cm}$ measured at $h_2 = 0.3 \cdot 24.0 = \qty{7.2}{m}$.
 
@@ -333,6 +334,26 @@ Combining Tukey's biweight weighting with sample-size-adaptive $L_2$ regularisat
 
 In the inflection-point parameterisation (\cref{tab:coeffs_1pt}), individual estimates reach the imposed optimisation boundaries for certain species---specifically the upper limit $\alpha_{\text{ip}} = 20.0$ in \textit{Pinus sylvestris} (\texttt{PiSy}) and \textit{Fraxinus} spp.\ (\texttt{FrSp}), as well as $\beta_{\text{ip}} = 1.15$ in \textit{Pseudotsuga menziesii} (\texttt{PsMe}), \textit{Pinus cembra} (\texttt{PiCe}), and \textit{Quercus} spp.\ (\texttt{QuSp}). This behaviour reflects structural collinearity in power-law inflection models when the morphological transition between basal root flare and the upper stem is gradual or weakly pronounced: for large $\alpha_{\text{ip}}$ and small $\beta_{\text{ip}}$, $H_{\text{ip}}(H) \approx \alpha_{\text{ip}}\beta_{\text{ip}} H$ reduces smoothly to a nearly linear proportion of tree height. Imposing box constraints alongside $\alpha_{\text{ip}}\beta_{\text{ip}} \le 0.85$ prevents parameter drift in weakly curved basal profiles while preserving $C^1$-continuity and full predictive accuracy across all tree sizes.
 
+It is important to note that the reported residual standard deviations ($\sigma_{V,1} = 0.0615\text{--}0.0961$ and $\sigma_{V,2} = 0.0469\text{--}0.0791$; \cref{tab:coeffs_1pt,tab:coeffs_2pt}) reflect pure model error derived from section-wise measurements of felled trees \citep{Didion2024sectionWiseStemDiametersText}, where predictor variables are known with high precision. When applying the model to standing trees in operational forest inventories, total prediction uncertainty increases due to additional random and systematic measurement errors in the input variables \citep{Berger2012,Luoma2017}. While $\text{DBH}$ can be measured with high repeatability using contact callipers or diameter tapes, tree height ($H$) and particularly upper-stem diameters ($d_{0.3H}$) measured remotely via optical instruments (e.g., hypsometers, Spiegelrelaskop, or optical dendrometers) are substantially more error-prone due to crown occlusion, stem lean, and sightline geometry \citep{Berger2012}. Error propagation and Monte Carlo studies for the Austrian National Forest Inventory and comparable taper applications demonstrate that measurement uncertainty in $d_{0.3H}$ represents the largest single contributor to individual-tree volume variance under two-point calibration, increasing relative total volume standard deviations to approximately $\qty{11}{\percent}$ \citep{Berger2014}. Consequently, while two-point calibration substantially improves accuracy when $d_{0.3H}$ is measured reliably, its operational advantage over the parsimonious one-point model diminishes if upper-stem measurement errors are large \citep{AriasRodil2017}.
+
+To illustrate the combined effect of model and measurement uncertainty numerically for the worked example tree (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$; \cref{sec:worked_example}), first-order error propagation ($\sigma_{\text{tot}}^2 = \sigma_{\text{mod}}^2 + \sum_i (\mathrm{d}V / \mathrm{d}x_i)^2 \sigma_{x_i}^2$) was evaluated using illustrative standing-tree measurement standard deviations representative of operational forest inventories ($\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, and $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$; cf.\ \citealp{Berger2012,Berger2014}). For two-point calibration, the total derivative with respect to height ($\mathrm{d}V / \mathrm{d}H = \partial V / \partial H + 0.3\,d'(0.3H)\,\partial V / \partial d_{0.3H}$) accounts for the fact that an error $\Delta H$ in total tree height shifts the nominal sighting height $0.3(H + \Delta H)$ along the tapering stem, whereas the additional vertical positioning error when aiming at $0.3H$ ($\Delta h_{0.3}$) is implicitly absorbed into the effective upper-stem diameter error $\sigma_{d_{0.3H}}$. As summarised in \cref{tab:error_propagation}, height uncertainty dominates predictor error under one-point calibration ($\mathrm{d}V / \mathrm{d}H = \qty{0.0378}{m^3\,m^{-1}}$), yielding a total uncertainty of $\sigma_{\text{tot}} = \qty{0.0723}{m^3}$ ($\qty{7.9}{\percent}$). Under two-point calibration, the direct height effect ($\partial V / \partial H = \qty{0.0252}{m^3\,m^{-1}}$) and the opposing diameter shift at $0.3H$ ($\qty{-0.0250}{m^3\,m^{-1}}$) virtually cancel out ($\mathrm{d}V / \mathrm{d}H \approx \qty{0.0002}{m^3\,m^{-1}}$), but the high sensitivity to upper-stem diameter error ($\partial V / \partial d_{0.3H} = \qty{0.0868}{m^3\,cm^{-1}}$) inflates propagated measurement uncertainty to $\qty{10.9}{\percent}$ and total uncertainty to $\qty{12.2}{\percent}$. Consequently, two-point calibration outperforms one-point calibration in standing-tree applications only when upper-stem diameter errors are kept small (here $\sigma_{d_{0.3H}} \lesssim \qty{0.5}{cm}$), such as with high-precision optical dendrometers or terrestrial laser scanning \citep{AriasRodil2017}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{First-order error propagation for the worked example (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$) assuming standing-tree measurement standard deviations of $\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, and $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$, including the indirect height-induced shift of the $0.3H$ measurement position.}
+\label{tab:error_propagation}
+\begin{tabular}{l cccc}
+\toprule
+Mode & $V_{\text{ob}}$ & $\sigma_{\text{mod}}$ & $\sigma_{\text{meas}}$ & $\sigma_{\text{tot}}$ \\
+     & (\unit{m^3}) & (\unit{m^3}) & (\unit{m^3}) & (\unit{m^3}) \\
+\midrule
+1-point & 0.9150 & 0.0630 (\qty{6.9}{\percent}) & 0.0356 (\qty{3.9}{\percent}) & 0.0723 (\qty{7.9}{\percent}) \\
+2-point & 0.9676 & 0.0542 (\qty{5.6}{\percent}) & 0.1054 (\qty{10.9}{\percent}) & 0.1185 (\qty{12.2}{\percent}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Overall, the unified analytical formulation and parameter sets provide a computationally efficient, flexible, and unbiased tool for forest inventories, biomass assessments, and individual-tree growth simulators requiring seamless stem taper, merchantable height, and over- or under-bark volume predictions across all developmental stages.
 
 \section*{Acknowledgements and Declarations}
@@ -343,6 +364,21 @@ During the preparation of this work, a large language model (Google Gemini) was 
 
 \begin{thebibliography}{99}
 
+\bibitem[Arias-Rodil et~al.(2017)]{AriasRodil2017}
+Arias-Rodil, M., Di{\'e}guez-Aranda, U., \& Burkhart, H.~E. (2017).
+\newblock Effects of Measurement Error in Total Tree Height and Upper-Stem Diameter on Stem Volume Prediction.
+\newblock \emph{Forest Science}, 63(3), 250--260, \doi{10.5849/FS-2016-087}.
+
+\bibitem[Berger et~al.(2012)]{Berger2012}
+Berger, A., Gschwantner, T., Gabler, K., \& Schadauer, K. (2012).
+\newblock Analysis of tree measurement errors in the Austrian National Forest Inventory.
+\newblock \emph{Austrian Journal of Forest Science}, 129(3--4), 153--181.
+
+\bibitem[Berger et~al.(2014)]{Berger2014}
+Berger, A., Gschwantner, T., McRoberts, R.~E., \& Schadauer, K. (2014).
+\newblock Effects of Measurement Errors on Individual Tree Stem Volume Estimates for the Austrian National Forest Inventory.
+\newblock \emph{Forest Science}, 60(1), 14--24, \doi{10.5849/forsci.12-164}.
+  
 \bibitem[Besan{\c{c}}on et~al.(2021)]{JSSv098i16}
 Besan{\c{c}}on, M., Papamarkou, T., Anthoff, D., Arslan, A., Byrne, S., Lin, D., \& Pearson, J. (2021).
 \newblock \texttt{Distributions.jl}: Definition and Modeling of Probability Distributions in the JuliaStats Ecosystem.
@@ -392,6 +428,11 @@ Kindermann, G. (2025).
 Kindermann, G. (2026).
 \newblock An Analytical Stem Taper Model across Tree Sizes with Exact Fitting under Flexible Measurement Protocols.
 \newblock \emph{ResearchGate}.
+
+\bibitem[Luoma et~al.(2017)]{Luoma2017}
+Luoma, V., Saarinen, N., Wulder, M.~A., White, J.~C., Vastaranta, M., Holopainen, M., \& Hyypp{\"a}, J. (2017).
+\newblock Assessing Precision in Conventional Field Measurements of Individual Tree Attributes.
+\newblock \emph{Forests}, 8(2), 38, \doi{10.3390/f8020038}.
 
 \bibitem[Mogensen \& Riseth(2018)]{juliaOptim}
 Mogensen, P.~K., \& Riseth, A.~N. (2018).

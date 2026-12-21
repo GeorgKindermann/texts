@@ -317,6 +317,70 @@ println("2-Punkt: d(1.3m) = ", round(diameter_at_height(p2, 1.3), digits=2), " c
         "d(0.3H) = ", round(diameter_at_height(p2, 0.3 * H), digits=2), " cm | ",
         "V = ", round(total_volume(p2), digits=4), " m³")
 
+# Typische Messfehler (Standardabweichungen) stehender Waldinventurmessungen:
+σ_H   = 0.8   # Höhenmessfehler [m] (ca. 3.3 %)
+σ_dbh = 0.3   # BHD-Messfehler [cm] (ca. 1.0 %)
+σ_d03 = 1.2   # d0.3H-Messfehler [cm] (ca. 4.5 %, z. B. Spiegelrelaskop)
+
+# Relative Modellfehler (Liegendmessungen, PiAb aus Tabelle 2 & 3):
+σ_mod1_rel = 0.0688
+σ_mod2_rel = 0.0560
+
+# Hilfsfunktionen für Volumenberechnung direkt aus (H, dbh) bzw. (H, dbh, d03):
+vol_1pt(H_val, dbh_val) = total_volume(fit_taper_1pt(H_val, dbh_to_dr(dbh_val, H_val, dt_max);
+    dt_max=dt_max, hip=(1.8104, 0.3590), b_coef=(-4.3246, 21.6553, 1.0848), c2_coef=(4.5067, -2.7016, 0.9344)))
+
+vol_2pt(H_val, dbh_val, d03_val) = total_volume(fit_taper_2pt(H_val, dbh_to_dr(dbh_val, H_val, dt_max), d03_val;
+    dt_max=dt_max, hip=(1.8104, 0.3590), c2_2pt_coef=(-17.3262, -1.9630, 0.1407, 29.4127)))
+
+# Partielle Ableitungen (zentrale finite Differenzen):
+ϵ = 1e-5
+dV1_dH   = (vol_1pt(H + ϵ, dbh) - vol_1pt(H - ϵ, dbh)) / (2ϵ)
+dV1_ddbh = (vol_1pt(H, dbh + ϵ) - vol_1pt(H, dbh - ϵ)) / (2ϵ)
+
+dV2_dH   = (vol_2pt(H + ϵ, dbh, d03) - vol_2pt(H - ϵ, dbh, d03)) / (2ϵ)
+dV2_ddbh = (vol_2pt(H, dbh + ϵ, d03) - vol_2pt(H, dbh - ϵ, d03)) / (2ϵ)
+dV2_dd03 = (vol_2pt(H, dbh, d03 + ϵ) - vol_2pt(H, dbh, d03 - ϵ)) / (2ϵ)
+
+# Fehlerfortpflanzung (1. Ordnung):
+V1 = vol_1pt(H, dbh)
+σ_mod1  = σ_mod1_rel * V1
+σ_meas1 = sqrt((dV1_dH * σ_H)^2 + (dV1_ddbh * σ_dbh)^2)
+σ_tot1  = sqrt(σ_mod1^2 + σ_meas1^2)
+
+V2 = vol_2pt(H, dbh, d03)
+σ_mod2  = σ_mod2_rel * V2
+σ_meas2 = sqrt((dV2_dH * σ_H)^2 + (dV2_ddbh * σ_dbh)^2 + (dV2_dd03 * σ_d03)^2)
+σ_tot2  = sqrt(σ_mod2^2 + σ_meas2^2)
+
+println("\n--- Fehlerfortpflanzung (Worked Example) ---")
+println("1-Punkt: V = ", round(V1, digits=4), " m³ | σ_mod = ", round(σ_mod1, digits=4),
+        " | σ_meas = ", round(σ_meas1, digits=4), " | σ_tot = ", round(σ_tot1, digits=4),
+        " (", round(100 * σ_tot1 / V1, digits=1), " %)")
+println("2-Punkt: V = ", round(V2, digits=4), " m³ | σ_mod = ", round(σ_mod2, digits=4),
+        " | σ_meas = ", round(σ_meas2, digits=4), " | σ_tot = ", round(σ_tot2, digits=4),
+        " (", round(100 * σ_tot2 / V2, digits=1), " %)")
+
+
+# Referenzprofil der wahren Schaftkurve (für Ablesung bei 0.3 * (H ± ϵ)):
+p2_true = fit_taper_2pt(H, dbh_to_dr(dbh, H, dt_max), d03;
+    dt_max=dt_max, hip=(1.8104, 0.3590), c2_2pt_coef=(-17.3262, -1.9630, 0.1407, 29.4127))
+
+# Totalableitung nach H inkl. indirekter Verschiebung der Messhöhe 0.3*(H ± ϵ):
+dV2_dH_tot = (vol_2pt(H + ϵ, dbh, diameter_at_height(p2_true, 0.3 * (H + ϵ))) -
+              vol_2pt(H - ϵ, dbh, diameter_at_height(p2_true, 0.3 * (H - ϵ)))) / (2ϵ)
+
+# Fehlerfortpflanzung (1. Ordnung) für das 2-Punkt-Modell:
+σ_meas2 = sqrt((dV2_dH_tot * σ_H)^2 + (dV2_ddbh * σ_dbh)^2 + (dV2_dd03 * σ_d03)^2)
+σ_tot2  = sqrt(σ_mod2^2 + σ_meas2^2)
+
+println("2-Punkt (inkl. 0.3H-Höhenkopplung): V = ", round(V2, digits=4),
+        " m³ | σ_mod = ", round(σ_mod2, digits=4),
+        " | σ_meas = ", round(σ_meas2, digits=4),
+        " | σ_tot = ", round(σ_tot2, digits=4),
+        " (", round(100 * σ_tot2 / V2, digits=1), " %)")
+
+
 # Optional: Rindenkoeffizienten (α, β, γ) [cm] nach Rössler (2008) für Picea abies:
 bark_params = (0.145, 0.056, 0.0)
 p1 = fit_taper_1pt(H, dr;
