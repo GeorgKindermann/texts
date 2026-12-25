@@ -14,14 +14,24 @@
   detect-weight = true,
   detect-family = true
 }
-\usepackage[authoryear,round]{natbib}
+
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  natbib=true,
+  maxcitenames=2,
+  uniquelist=false,
+  doi=true,
+  url=false
+]{biblatex}
+\addbibresource{references.bib}
 
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={An Analytical Stem Taper Model for Volume Estimation of 13 European Tree Species: Calibration Using DBH, Tree Height, and an Optional Upper-Stem Diameter (d0.3H)},
+  pdftitle={An Analytical Stem Taper Model for Volume Estimation of 20 Tree Species Cultivated in Europe: Calibration Using DBH, Tree Height, and an Optional Upper-Stem Diameter (d0.3H or d7)},
   pdfauthor={Georg Kindermann},
-  pdfsubject={Analytical C1-continuous stem taper model and closed-form volume integration for 13 European tree species using one- and two-point calibration.},
-  pdfkeywords={stem taper model, forest inventory, analytical volume integration, biomass modelling, C1 continuity, inflection point, root flare, saplings, Picea abies, Baum, Schaft, Volumen, Forstwirtschaft},
+  pdfsubject={Analytical C1-continuous stem taper model and closed-form volume integration for 20 European tree species using one- and two-point calibration.},
+  pdfkeywords={stem taper model, taper equation, forest inventory, analytical volume integration, biomass modelling, C1 continuity, inflection point, root flare, saplings, Picea abies, Abies alba, Pinus sylvestris, Pinus strobus, Pinus cembra, Pinus nigra, Larix decidua, Pseudotsuga menziesii, Fagus sylvatica, Quercus petraea, Quercus robur, Quercus rubra, Fraxinus americana, Fraxinus excelsior, Acer campestre, Acer platanoides, Acer pseudoplatanus, Populus tremula, Pinus mugo, Abies grandis, Chamaecyparis, Thuja plicata, Castanea sativa, Betula pendula, Juglans regia, Schaftkurve, Formzahl, Baum, Schaft, Volumen, Forstwirtschaft},
   pdflang={en-GB},
   pdfpagemode={UseNone}
 }
@@ -29,7 +39,7 @@
 \usepackage{doi}
 
 \title{An Analytical Stem Taper Model for Volume Estimation}
-\subtitle{Calibration for 13 European Tree Species Using DBH, Tree Height, and an Optional Upper-Stem Diameter ($d_{0.3H}$)}
+\subtitle{Calibration for 20 Tree Species Cultivated in Europe Using DBH, Tree Height, and an Optional Upper-Stem Diameter ($d_{0.3H}$ or $d_7$)}
 \author{Georg Kindermann}
 \date{\today}
 
@@ -41,14 +51,14 @@
   \begin{@twocolumnfalse}
     \maketitle
     \begin{abstract}
-      Accurate estimation of stem diameter profiles and merchantable wood volumes across varying tree sizes and species is essential in forest mensuration and biomass modelling. This document presents a continuous composite power stem taper model partitioned at a species-specific morphological inflection point that separates basal root flare from the upper stem. The formulation incorporates a continuous reference diameter and a species-specific asymptotic terminal shoot diameter, ensuring seamless applicability from seedlings to mature timber without singularities.
+      Accurate estimation of stem diameter profiles and merchantable wood volumes across varying tree sizes and species is essential in forest mensuration and biomass modelling. This paper presents a continuous stem taper model partitioned at a species-specific morphological inflection point that separates basal root flare from the upper stem. The formulation incorporates a continuous reference diameter and a species-specific asymptotic terminal shoot diameter, ensuring seamless applicability from seedlings to mature timber without singularities.
 
-      All over-bark stem volumes, merchantable heights, and -- optionally, when double-bark thickness parameters are provided -- under-bark wood volumes are derived in closed analytical form, eliminating the need for numerical integration. The model is parameterised for 13 European coniferous and broadleaved tree species or species groups (spruce, silver fir, Scots, eastern white, Swiss stone, and black pine, larch, Douglas fir, beech, oak, ash, maple, and poplar) using section-wise stem diameter data ($n = 38\,959$ trees in total).
+      All over-bark stem volumes, merchantable heights, and, optionally, when double-bark thickness parameters are provided, under-bark wood volumes are derived in closed analytical form, eliminating the need for numerical integration. The model is parameterised for 20 coniferous and broadleaved tree species or species groups cultivated in Europe (12 coniferous: Norway spruce, silver and grand fir, Scots, eastern white, Swiss stone, black, and mountain pine, larch, Douglas fir, cypress, and western redcedar; 8 broadleaved: beech, oak, ash, maple, poplar, sweet chestnut, silver birch, and walnut) using sectional stem diameter data ($n = 39\,480$ trees in total).
 
-      Two operational calibration modes are supported: (i) a standard one-point mode requiring only total tree height and a continuous reference diameter (derived from diameter at breast height and total height), and (ii) an extended two-point mode incorporating an upper-stem diameter at $\qty{30}{\percent}$ of tree height ($d_{0.3H}$). In both modes, the taper curve passes strictly through all measured diameters. Across species, relative volume residual standard deviations on the felled-tree calibration dataset range from $0.0615$ to $0.0961$ for one-point calibration and decrease substantially to a range of $0.0469$ to $0.0791$ when $d_{0.3H}$ is included, though additional predictor measurement errors apply in standing-tree inventories.
+      Three operational calibration modes are supported: (i) a standard one-point mode requiring only total tree height and a continuous reference diameter (derived from a single stem diameter measurement, typically at breast height for $H \ge \qty{1.3}{m}$, or from total height alone for unmeasured saplings with $H < \qty{1.3}{m}$), (ii) a relative two-point mode incorporating an upper-stem diameter at $\qty{30}{\percent}$ of tree height ($d_{0.3H}$), and (iii) a fixed-height two-point mode incorporating an upper-stem diameter at $\qty{7.0}{m}$ ($d_7$). To reconcile local upper-stem observations with the structural constraints of a parsimonious power-law profile and avoid whole-stem volume bias, both two-point modes apply a centred shrinkage blending between the measured upper diameter and the one-point profile expectation. Across species, relative volume residual standard deviations on the felled-tree calibration dataset decrease from \numrange{0.0618}{0.1111} for one-point calibration to \numrange{0.0310}{0.0696} when $d_{0.3H}$ is included, and to \numrange{0.0248}{0.0699} when $d_7$ is used (evaluated for $H \ge \qty{10.0}{m}$). Five-fold cross-validation confirms virtually identical out-of-sample accuracy.
 
       \vspace{0.5em}
-      \noindent \textbf{Keywords:} taper equation, stem profile model, tree volume estimation, forest inventory, analytical volume integration, multi-point calibration, $C^1$ continuity, root flare, \textit{Picea abies}, \textit{Abies alba}, \textit{Pinus}, \textit{Larix decidua}, \textit{Pseudotsuga menziesii}, \textit{Fagus sylvatica}, \textit{Quercus}, \textit{Fraxinus}, \textit{Acer}, \textit{Populus tremula}.
+      \textbf{Keywords:} taper equation, stem profile model, tree volume estimation, forest inventory, analytical volume integration, multi-point calibration, $C^1$ continuity, inflection point, root flare, \textit{Abies alba}, \textit{Abies grandis}, \textit{Chamaecyparis} spp., \textit{Larix decidua}, \textit{Picea abies}, \textit{Pinus cembra}, \textit{Pinus mugo}, \textit{Pinus nigra}, \textit{Pinus strobus}, \textit{Pinus sylvestris}, \textit{Pseudotsuga menziesii}, \textit{Thuja plicata}, \textit{Acer campestre}, \textit{Acer platanoides}, \textit{Acer pseudoplatanus}, \textit{Betula pendula}, \textit{Castanea sativa}, \textit{Fagus sylvatica}, \textit{Fraxinus americana}, \textit{Fraxinus excelsior}, \textit{Juglans regia}, \textit{Populus tremula}, \textit{Quercus petraea}, \textit{Quercus robur}, \textit{Quercus rubra}.
     \end{abstract}
   \end{@twocolumnfalse}
 ]
@@ -57,203 +67,352 @@
 
 \section{Introduction}
 
-Stem taper equations describe the continuous decline of stem diameter from the butt to the tree tip, enabling the flexible calculation of total stem volume, merchantable assortment volumes, and upper-stem diameters. Historically, taper models were developed primarily for mature commercial timber above conventional inventory calliper thresholds (typically $\text{DBH} \ge \qty{5}{cm}$ or $\qty{10}{cm}$). Consequently, many established formulations rely on numerical integration for assortment volumes, exhibit mathematical singularities or discontinuities around breast height ($\qty{1.3}{m}$), or fail to extrapolate reliably to small trees. In tree growth simulators, however, stand projections frequently begin at regeneration or afforestation, requiring seamless volume and taper predictions from saplings ($H < \qty{1.3}{m}$) up to mature trees.
+Stem taper equations describe the continuous decrease in stem diameter from the butt to the tree tip, enabling the flexible calculation of total stem volume, merchantable assortment volumes, and upper-stem diameters. While traditional form-factor tables and equations provide volumes primarily above conventional inventory calliper thresholds (typically $\text{DBH} \ge \qty{5}{cm}$ or $\qty{10}{cm}$), individual-tree growth simulators frequently start at regeneration or afforestation and span the entire rotation up to mature timber. To support such applications seamlessly, an operational taper model should ideally combine closed-form analytical volume integration, mathematical continuity across the entire stem, including the transition around breast height ($\qty{1.3}{m}$), and reliable behaviour from small saplings ($H < \qty{1.3}{m}$) to large trees.
 
-A further limitation of conventional taper equations is the assumption that stem diameter tapers to zero at the tree apex ($h = H$). While negligible for large timber, ignoring the finite diameter of the terminal shoot introduces bias in small trees and varies markedly between coniferous and broadleaved species. In practical applications, available input data also differ: standard inventories record only total height ($H$) and diameter at breast height ($\text{DBH}$), whereas specialised inventories --- such as the Austrian National Forest Inventory --- additionally measure an upper-stem diameter at $\qty{30}{\percent}$ of total tree height ($d_{0.3H}$) to account for individual stem form.
+In addition, explicitly accounting for the finite diameter of the terminal shoot rather than assuming the stem tapers to zero at the apex avoids bias in small trees and captures the pronounced morphological differences between coniferous and broadleaved species. In practical applications, available input data also differ across national forest inventory protocols: standard inventories record only total height and diameter at breast height ($\text{DBH}$), whereas specialised inventories additionally measure an upper-stem diameter either at a relative height of $\qty{30}{\percent}$ of total tree height ($d_{0.3H}$, e.g., in the Austrian National Forest Inventory) or at a fixed height of $\qty{7.0}{m}$ ($d_7$ for trees with $H \ge \qty{10}{m}$, e.g., in the German National Forest Inventory) to account for individual stem form.
 
-The objectives of this documentation are to: (1) formulate a unified, continuous composite power taper model incorporating a realistic, species-specific terminal shoot diameter and closed-form analytical volume integration (with optional under-bark deduction); (2) parameterise the model for 13 major European coniferous and broadleaved tree species or species groups; and (3) provide dedicated parameter sets for both one-point ($H, d_r$) and two-point ($H, d_r, d_{0.3H}$) calibration that pass strictly through all measured stem diameters.
+The objectives of this paper are to: (1) formulate a unified, continuous composite taper model incorporating a realistic, species-specific terminal shoot diameter and closed-form analytical volume integration (with optional under-bark deduction); (2) parameterise the model for 20 major coniferous and broadleaved tree species or species groups cultivated in Europe; and (3) provide parsimonious extensions for two-point inputs ($H, d_r, d_{0.3H}$ and $H, d_r, d_7$) that balance upper-stem form information against structural profile constraints and measurement noise while preserving strict volumetric monotonicity.
 
 \section{Materials and Methods}
 
 \subsection{Empirical Dataset and Outlier Screening}
 
-The parameterisation is based on the open-access section-wise stem diameter dataset provided by \citet{Didion2024sectionWiseStemDiametersText,Didion2024sectionWiseStemDiametersData}. While the dataset contains measurements for additional tree species, this documentation focuses on the 13 major European coniferous and broadleaved species or species groups with sufficient sample sizes for robust calibration (\cref{tab:data_summary}). Measurements comprise $\text{DBH}$ (at $\qty{1.3}{m}$), total tree height ($H$), diameters at $\qty{0.65}{m}$ and $\qty{1.0}{m}$, $\qty{2}{m}$ sections along the merchantable stem ($d \ge \qty{7}{cm}$), as well as midpoint diameters of the final merchantable and non-merchantable top sections.
+The parameterisation is based on the open-access section-wise stem diameter dataset provided by \citet{Didion2024sectionWiseStemDiametersText,Didion2024sectionWiseStemDiametersData}. While the dataset contains measurements for additional tree species, this document focuses on the 20 major coniferous and broadleaved species or species groups cultivated in Europe with sufficient sample sizes for robust calibration (\cref{tab:data_summary}). Measurements comprise $\text{DBH}$ (at $\qty{1.3}{m}$), total tree height ($H$), diameters at $\qty{0.65}{m}$ and $\qty{1.0}{m}$, $\qty{2}{m}$ sections along the merchantable stem ($d \ge \qty{7}{cm}$), as well as midpoint diameters of the final merchantable and non-merchantable top sections.
 
-Prior to model calibration, trees with implausible slenderness ratios ($H/\text{DBH} \notin [25, 250]\,\unit{m\,m^{-1}}$) were excluded. Following the data-cleaning and stem-reconstruction framework introduced for \textit{Picea abies} \citep{Kindermann2026taper}, raw diameter profiles were regularised using height-dependent plausibility envelopes (2.5\% and 97.5\% weighted quantiles of local taper rates and curvatures) to eliminate local measurement anomalies caused by branch whorls or stem irregularities. Inconsistent adjacent measurements were iteratively merged into weighted centroids, enforcing strict monotonic decrease with height. Near-ground diameters ($d_0$ and $d_{-1\text{m}}$) were reconstructed from tree-specific basal power fits or, where sparse, via species-specific Gamma Generalised Linear Models (GLMs) with a log-link. Reference stem volumes ($V_{\text{ref}}$) were obtained by integrating Steffen monotonic cubic splines via adaptive Gauss--Kronrod quadrature \citep{Kindermann2025volume}.
+Prior to model calibration, trees with implausible slenderness ratios ($H/\text{DBH} \notin [25, 250]\,\unit{m\,m^{-1}}$) or anomalous mid-stem form quotients ($d_{0.3H}/d_r \notin [0.45, 1.15]$) were excluded. Following the data-cleaning and stem-reconstruction framework introduced for \textit{Picea abies} \citep{Kindermann2026taper}, raw diameter profiles were regularised using height-dependent plausibility envelopes (\qty{2.5}{\percent} and \qty{97.5}{\percent} weighted quantiles of local taper rates and curvatures) to eliminate local measurement anomalies caused by branch whorls or stem irregularities. Inconsistent adjacent measurements were iteratively merged into weighted centroids, enforcing strict monotonic decrease with height. Basal diameter ($d_0$) and a virtual sub-basal anchor point ($d_{-1\,\text{m}}$, used to stabilise the spline slope at ground level) were reconstructed from tree-specific basal power fits or, where sparse, via species-specific Gamma Generalised Linear Models (GLMs) with a log-link. Reference stem volumes ($V_{\text{ref}}$) were obtained by integrating Steffen monotonic cubic splines via adaptive Gauss--Kronrod quadrature \citep{Kindermann2025volume}.
 
 \begin{table*}[htbp]
 \centering
-\caption{Sample sizes ($n$), prescribed asymptotic terminal shoot diameters ($d_{t,\max}$), and observed ranges of diameter at breast height ($\text{DBH}$), total tree height ($H$), and reference stem volume ($V$) across tree species.}
+\caption{Sample sizes ($n$), prescribed asymptotic terminal shoot diameters ($d_{t,\max}$), and observed ranges of diameter at breast height ($\text{DBH}$), total tree height ($H$), and stem volume ($V$) across the 20 tree species or species groups (top: coniferous; bottom: broadleaved).}
 \label{tab:data_summary}
 \begin{tabular}{l l r c c c c}
 \toprule
 Code & Species & $n$ & $d_{t,\max}$ (\unit{cm}) & $\text{DBH}$ (\unit{cm}) & $H$ (\unit{m}) & $V$ (\unit{m^3}) \\
 \midrule
-PiAb & \textit{Picea abies} & 15\,679 & 0.80 & 2.7--100.8 & 2.0--48.6 & 0.0027--13.789 \\
-AbAl & \textit{Abies alba} & 7\,338 & 0.80 & 2.2--158.1 & 2.3--57.4 & 0.0024--36.696 \\
+PiAb & \textit{Picea abies} & 15\,638 & 0.80 & 3.6--100.8 & 3.0--48.6 & 0.0039--13.789 \\
+AbAl & \textit{Abies alba} & 7\,327 & 0.80 & 3.0--158.1 & 3.4--57.4 & 0.0032--36.696 \\
 PiSy & \textit{Pinus sylvestris} & 1\,657 & 0.80 & 5.6--57.4 & 4.5--35.8 & 0.0083--3.306 \\
-LaDe & \textit{Larix decidua} & 1\,626 & 0.70 & 2.6--83.3 & 2.0--47.2 & 0.0026--8.229 \\
+LaDe & \textit{Larix decidua} & 1\,620 & 0.70 & 3.8--83.3 & 3.4--47.2 & 0.0038--8.229 \\
 PiSt & \textit{Pinus strobus} & 847 & 0.80 & 4.0--75.5 & 4.0--41.6 & 0.0044--6.972 \\
 PsMe & \textit{Pseudotsuga menziesii} & 601 & 0.80 & 5.8--80.6 & 8.4--46.3 & 0.0131--8.111 \\
-PiCe & \textit{Pinus cembra} & 223 & 0.80 & 3.4--57.7 & 2.6--27.4 & 0.0037--3.041 \\
-PiNi & \textit{Pinus nigra} & 129 & 0.80 & 11.2--48.4 & 10.9--27.8 & 0.0628--2.073 \\
+PiCe & \textit{Pinus cembra} & 220 & 0.80 & 5.0--57.7 & 3.0--27.4 & 0.0052--3.041 \\
+PiNi & \textit{Pinus nigra} & 129 & 0.80 & 11.2--48.4 & 10.9--27.8 & 0.0642--2.073 \\
+ThPl & \textit{Thuja plicata} & 77 & 0.80 & 10.9--42.3 & 13.4--24.0 & 0.0887--1.111 \\
+PiMu & \textit{Pinus mugo} & 70 & 0.80 & 3.9--31.2 & 3.4--20.3 & 0.0040--0.885 \\
+AbGr & \textit{Abies grandis} & 61 & 0.80 & 7.2--50.5 & 7.5--35.0 & 0.0186--3.359 \\
+ChSp & \textit{Chamaecyparis} spp. & 60 & 0.80 & 4.9--38.1 & 5.6--29.6 & 0.0096--1.857 \\
 \midrule
-FaSy & \textit{Fagus sylvatica} & 8\,577 & 0.35 & 1.2--83.7 & 2.4--40.8 & 0.0018--9.376 \\
-QuSp & \textit{Quercus petraea, Q. robur, Q. rubra} & 1\,817 & 0.50 & 2.0--86.9 & 2.3--37.0 & 0.0021--9.715 \\
-FrSp & \textit{Fraxinus americana, F. excelsior} & 153 & 0.50 & 4.9--43.9 & 7.6--32.6 & 0.0077--1.852 \\
-AcSp & \textit{Acer campestre, A. platanoides, A. pseudoplatanus} & 96 & 0.40 & 4.9--68.3 & 7.4--35.4 & 0.0081--4.959 \\
+FaSy & \textit{Fagus sylvatica} & 8\,559 & 0.35 & 2.7--83.7 & 3.2--40.8 & 0.0028--9.376 \\
+QuSp & \textit{Quercus petraea, Q. robur, Q. rubra} & 1\,811 & 0.50 & 2.4--86.9 & 4.4--37.0 & 0.0027--9.715 \\
+JuRe & \textit{Juglans regia} & 218 & 0.45 & 4.0--25.5 & 3.5--17.2 & 0.0049--0.305 \\
 PoTr & \textit{Populus tremula} & 216 & 0.35 & 4.6--68.8 & 5.0--31.9 & 0.0059--4.400 \\
+FrSp & \textit{Fraxinus americana, F. excelsior} & 153 & 0.50 & 4.9--43.8 & 7.6--32.6 & 0.0081--1.857 \\
+BePe & \textit{Betula pendula} & 97 & 0.35 & 5.9--20.5 & 9.0--19.1 & 0.0135--0.289 \\
+AcSp & \textit{Acer campestre, A. platanoides, A. pseudoplatanus} & 96 & 0.40 & 4.9--68.3 & 7.4--35.4 & 0.0081--4.959 \\
+CaSa & \textit{Castanea sativa} & 82 & 0.45 & 2.9--19.8 & 4.5--12.8 & 0.0030--0.168 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \subsection{Composite Analytical Stem Taper Model}
 
-Following \citet{Kindermann2026taper}, the stem profile $d(h)$ is formulated as a $C^1$-continuous composite power function partitioned at a species-specific morphological inflection point $H_{\text{ip}}$:
+Following \citet{Kindermann2026taper}, the stem profile is partitioned at a species-specific morphological inflection point $H_{\text{ip}}$ and formulated as a $C^1$-continuous composite power function $d(h)$:
 \begin{equation}
-d(h) = 
-\begin{cases} 
+\label{eq:taper_profile}
+d(h) =
+\begin{cases}
 a(H - h)^b + d_t & \text{for } H_{\text{ip}} \le h \le H, \\
-c_0 + c_1 h^{c_2} & \text{for } 0 \le h < H_{\text{ip}}, 
+c_0 + c_1 h^{c_2} & \text{for } 0 \le h < H_{\text{ip}},
 \end{cases}
 \end{equation}
-where $h$ is height above ground ($\unit{m}$), $c_0 = d_0$ is the ground-level diameter ($\unit{cm}$), and $d_t$ is the terminal shoot diameter ($\unit{cm}$). Because apical bud and shoot thickness differ systematically between conifers and fine-branched broadleaves, $d_t$ approaches a species-specific asymptotic maximum $d_{t,\max}$ (\cref{tab:data_summary}):
+where $h$ is the height above ground ($\unit{m}$), $H$ is the total tree height ($\unit{m}$), $c_0 = d_0$ is the ground-level diameter ($\unit{cm}$), and $d_t$ is the terminal shoot diameter ($\unit{cm}$). Because apical bud and shoot thickness differ systematically between conifers and fine-branched broadleaves, $d_t$ scales smoothly from a baseline seedling shoot diameter of $d_{t,0} = \qty{0.1}{cm}$ (which can be adjusted if species-specific juvenile data are available) to a species-specific asymptotic maximum $d_{t,\max}$ (\cref{tab:data_summary}), ensuring $C^1$-continuity at $H = \qty{1.3}{m}$:
 \begin{equation}
-d_t(H) = 
+\label{eq:terminal_shoot}
+d_t(H) =
 \begin{cases}
 d_{t,\max} & \text{for } H \ge \qty{1.3}{m}, \\
-d_{t,0} + (d_{t,\max} - d_{t,0}) \left[ 1 - \left( \frac{1.3 - H}{1.3} \right)^2 \right] & \text{for } H < \qty{1.3}{m},
+d_{t,0} + (d_{t,\max} - d_{t,0}) \left[ 1 - \left( \frac{1.3 - H}{1.3} \right)^2 \right] & \text{for } H < \qty{1.3}{m}.
 \end{cases}
 \end{equation}
-with $d_{t,0} = \min(0.1, 0.25\,d_{t,\max})$. To ensure mathematical continuity across all tree sizes---including seedlings below $\qty{1.3}{m}$---a continuous reference diameter $d_r$ is defined:
+To ensure mathematical continuity across all tree sizes, including saplings below $\qty{1.3}{m}$ and trees just above breast height where measured or predicted $\text{DBH}$ might otherwise fall below the terminal shoot diameter, a continuous, dimensionless reference diameter index $d_r$ is defined:
 \begin{equation}
-d_r = 
+\label{eq:ref_diameter}
+d_r =
 \begin{cases}
-\text{DBH} + 1.3 & \text{for } H \ge \qty{1.3}{m}, \\
+\max\big(\text{DBH},\, d_t(H)\big) + 1.3 & \text{for } H \ge \qty{1.3}{m}, \\
 d_t(H) + H & \text{for } H < \qty{1.3}{m},
 \end{cases}
 \end{equation}
-where $\text{DBH}$ and $d_t(H)$ are inserted in $\unit{cm}$ and $H$ in $\unit{m}$.
+where $\text{DBH}$ and $d_t(H)$ are entered in $\unit{cm}$ and $H$ in $\unit{m}$ as numerical values. While the $\max$ operator safeguards individual observations against measurement or height--diameter prediction errors without distorting apical shoot thickness, a frequent occurrence of $\text{DBH} < d_t(H)$ within a dataset indicates that the prescribed species-specific $d_{t,\max}$ should be revised downwards.
 
-The species-specific inflection point height $H_{\text{ip}}$ ($\unit{m}$), marking the transition from basal root flare to the upper stem, is modelled as:
+The species-specific inflection point height $H_{\text{ip}}$ ($\unit{m}$), marking the transition from the basal root flare to the upper stem, is modelled as:
 \begin{equation}
+\label{eq:inflection_height}
 H_{\text{ip}} = \alpha_{\text{ip}} (1 + H)^{\beta_{\text{ip}}} - \alpha_{\text{ip}},
 \end{equation}
-fitted within parameter bounds $\alpha_{\text{ip}} \in [0.05, 20.0]$ and $\beta_{\text{ip}} \in [0.02, 1.15]$, and subject to the constraint $\alpha_{\text{ip}}\beta_{\text{ip}} \le 0.85$, which guarantees strictly $H_{\text{ip}}(H) < H$ across all tree heights $H > 0$. Enforcing $C^1$-continuity (matching diameter $d_{\text{ip}} = d(H_{\text{ip}})$ and slope $s_{\text{ip}} = d'(H_{\text{ip}})$ at $H_{\text{ip}}$) links the upper and basal segments analytically:
+fitted within biologically plausible parameter bounds $\alpha_{\text{ip}} \in [0.15, 8.0]$ and $\beta_{\text{ip}} \in [0.15, 0.95]$. This is subject to the initial slope constraint $\alpha_{\text{ip}}\beta_{\text{ip}} \le 0.85$ (strictly guaranteeing $H_{\text{ip}}(H) < H$ across all tree heights $H > 0$) and the mature-tree plausibility interval $H_{\text{ip}}(35) \in [1.2, 7.0]\,\unit{m}$ to prevent unphysical buttress collapse in smaller sample sizes.
+
+Enforcing $C^1$-continuity at $H_{\text{ip}}$, which requires both segments to share the identical diameter $d_{\text{ip}} = d(H_{\text{ip}})$ and slope $s_{\text{ip}} = d'(H_{\text{ip}})$, links the upper and basal segments analytically for a given inflection diameter $d_{\text{ip}}$ (defined below):
 \begin{align}
 a &= \frac{d_{\text{ip}} - d_t}{(H - H_{\text{ip}})^b}, &
-s_{\text{ip}} &= -a b (H - H_{\text{ip}})^{b-1}, \\
+s_{\text{ip}} &= -a b (H - H_{\text{ip}})^{b-1}, \label{eq:continuity_1} \\
 c_1 &= \frac{s_{\text{ip}}}{c_2 H_{\text{ip}}^{c_2 - 1}}, &
-c_0 &= d_{\text{ip}} - c_1 H_{\text{ip}}^{c_2}.
+c_0 &= d_{\text{ip}} - c_1 H_{\text{ip}}^{c_2}. \label{eq:continuity_2}
 \end{align}
 
 \subsection{Parameterisation for One- and Two-Point Inputs}
 
-Tree-specific shape exponents $b$ and $c_2$ were first estimated on $[0.08, 0.92]$ by minimising volume and basal diameter deviations against the reference profiles. Because both exponents are bounded within $(0, 1)$, population-level relationships were modelled using logit-linked functions ($\operatorname{logit}^{-1}(x) = (1 + e^{-x})^{-1}$). To prevent outlier distortion and overfitting---particularly for species with smaller sample sizes ($n < 300$)---parameters were fitted via iteratively reweighted least squares (IRLS) combining Tukey's biweight function with a sample-size-adaptive $L_2$ ridge penalty ($\lambda = 3/n_{\text{eff}}$ for one-point and $\lambda = 4/n_{\text{eff}}$ for two-point models) after filtering form-quotient anomalies ($d_{0.3H}/d_r \notin [0.45, 1.15]$) and profiles exceeding a $\pm\qty{1.5}{\percent}$ reference volume tolerance.
+Tree-specific shape exponents $b$ and $c_2$ were first estimated on $[0.08, 0.92]$ (and $[0.12, 0.90]$ for two-point inputs) by minimising stem volume and basal diameter deviations against the reference profiles. Population-level relationships were then initialised via iteratively reweighted least squares (IRLS) using Tukey's biweight function with a sample-size-adaptive $L_2$ ridge penalty ($\lambda \propto n_{\text{eff}}^{-1}$), preventing overfitting in small samples while avoiding small-tree bias in large samples. These estimates were subsequently refined via L-BFGS optimisation by directly minimising DBH-stratified relative logarithmic volume errors, $[\ln(V_{\text{est}}/V_{\text{ref}})]^2$, subject to sample-size-scaled ridge regularisation on the slope coefficients. Out-of-sample generalisation across all species and sample sizes was verified using five-fold cross-validation.
 
 \paragraph{1. One-Point Input ($H$ and $d_r$):}
-When only total height and reference diameter are available, both shape exponents are predicted as:
+
+When at most one stem diameter measurement is available (represented via $H$ and $d_r$), both shape exponents are predicted via inverse-logit functions ($\operatorname{logit}^{-1}(x) = (1 + e^{-x})^{-1}$):
 \begin{align}
-b &= \operatorname{logit}^{-1}\!\left(\beta_{b,0} + \beta_{b,1}\frac{1}{\max(1.3, H)} + \beta_{b,2}\ln(1 + d_r)\right), \\
+b &= \operatorname{logit}^{-1}\!\left(\beta_{b,0} + \beta_{b,1} H^{-1} + \beta_{b,2}\ln(1 + d_r)\right), \\
 c_2 &= \operatorname{logit}^{-1}\!\left(\beta_{c_2,0} + \beta_{c_2,1}\ln(1 + H) + \beta_{c_2,2}\ln(1 + d_r)\right).
 \end{align}
-Bounding the inverse height predictor at $\max(1.3, H)$ prevents asymptotic saturation when extrapolating to juvenile trees below breast height without affecting trees with $H \ge \qty{1.3}{m}$. To ensure a smooth, singularity-free transition across the breast-height threshold, the profile is anchored at the scaled reference height $h_1 = \min\!\left(1.3,\; \frac{1.3}{1.6} H\right)$ with diameter $d_1 = \max(d_t, d_r - h_1)$, which coincides strictly with $(1.3, \text{DBH})$ for all $H \ge \qty{1.6}{m}$. For $h_1 \le H_{\text{ip}}$, the inflection diameter is given by $d_{\text{ip}} = (d_1 + d_t \Omega)/(1 + \Omega)$ with $\Omega = \frac{b H_{\text{ip}}}{c_2(H - H_{\text{ip}})}[1 - (h_1/H_{\text{ip}})^{c_2}]$; whereas for $h_1 > H_{\text{ip}}$, the upper scaling factor follows directly as $a = (d_1 - d_t)/(H - h_1)^b$. Basal expansion is bounded by $c_{0,\max} = 1.8\,d_r$.
 
-\paragraph{2. Two-Point Input ($H$, $d_r$, and $d_{0.3H}$):}
-When an upper-stem diameter $d_{0.3H}$ at $h_2 = 0.3H$ is additionally measured (for trees where $0.3H > \qty{1.3}{m}$), requiring the taper curve to intersect both $(1.3, \text{DBH})$ and $(0.3H, d_{0.3H})$ uniquely determines the upper exponent $b$ (via bisection across $H_{\text{ip}}$ for $1.3 < H_{\text{ip}} \le 0.3H$, or analytically if $1.3 \ge H_{\text{ip}}$). To eliminate systematic bias from unadjusted basal exponents, a dedicated logit model incorporating the form quotient $q_{0.3} = d_{0.3H} / d_r$ is fitted for $c_2$:
+When a single stem diameter measurement $(h_1, d_1)$ is available, the profile is anchored directly at that point:
+\begin{gather}
+d_{\text{ip}} =
+\begin{cases}
+\dfrac{d_1 + d_t \Omega}{1 + \Omega} & \text{for } h_1 < H_{\text{ip}}, \\[10pt]
+(d_1 - d_t)\left(\dfrac{H - H_{\text{ip}}}{H - h_1}\right)^b + d_t & \text{for } h_1 \ge H_{\text{ip}},
+\end{cases} \\[6pt]
+\text{with} \quad \Omega = \frac{b H_{\text{ip}}}{c_2(H - H_{\text{ip}})}\!\left[1 - \left(\frac{h_1}{H_{\text{ip}}}\right)^{c_2}\right]. \notag
+\end{gather}
+By default, this measurement is taken at breast height ($h_1 = \qty{1.3}{m}$, $d_1 = d_r - 1.3$). However, the formulation applies to any measurement height $h_1 \in [0, H)$, allowing the use of displaced measurements when stem irregularities such as branch whorls or forks preclude measurement at $\qty{1.3}{m}$ (setting $d_1 = \max(d_{\text{meas}}, d_t)$ and $d_r = d_1 + h_1$). In the special case where root-collar diameter is measured at ground level ($h_1 = 0$, $d_1 = d_0$, particularly for saplings below breast height), the basal branch reduces directly to:
 \begin{equation}
-c_2 = \operatorname{logit}^{-1}\!\left(\gamma_{0} + \gamma_{1}\ln(1 + H) + \gamma_{2}\ln(1 + d_r) + \gamma_{3} q_{0.3}\right).
+a = \frac{d_0 - d_t}{(H - H_{\text{ip}})^b \left[1 + \frac{b H_{\text{ip}}}{c_2(H - H_{\text{ip}})}\right]},
 \end{equation}
+from which $d_{\text{ip}} = a(H - H_{\text{ip}})^b + d_t$, $s_{\text{ip}}$, and $c_1$ follow via \cref{eq:continuity_1,eq:continuity_2}. If no diameter measurement is available at all for a sapling ($H < \qty{1.3}{m}$), $d_r$ serves as a fallback estimate for the ground-level diameter ($c_0 = d_0 = d_r$, \cref{eq:ref_diameter}).
+
+\paragraph{2. Two-Point Inputs ($H$, $d_r$, and $d_{0.3H}$ or $d_7$):}
+
+A second stem diameter $d_2$ may additionally be measured at any height $h_2 \in [0, H)$ ($h_2 \neq h_1$), evaluated here for the two common operational standards: relative height $h_2 = 0.3H$ ($d_2 = d_{0.3H}$) and fixed height $h_2 = \qty{7.0}{m}$ ($d_2 = d_7$). Forcing a parsimonious two-parameter upper power curve strictly through $(h_1, d_1)$ and $(h_2, d_2)$ can amplify local stem irregularities (such as branch whorls), optical sighting errors, or natural deviations in stem form that exceed the structural flexibility of a single power function.. To prevent upper-crown extrapolation bias while maintaining minimal parameter complexity (three parameters for $d_{0.3H}$ and four for $d_7$), the effective target diameter $d_{2,\text{eff}}$ is obtained via centred shrinkage blending between the measured diameter $d_2$ and the corresponding one-point profile diameter $d_{2,\text{1pt}} = d_{\text{1pt}}(h_2)$:
+\begin{align}
+d_{2,\text{eff}} &= w_2\,d_2 + (1 - w_2)\,d_{2,\text{1pt}}, \\
+w_2 &= 0.20 + 0.80\,\operatorname{logit}^{-1}\!\Big(\kappa_0 + \kappa_1\left(\frac{h_2}{H} - 0.30\right)\Big),
+\end{align}
+where $\kappa_0$ sets the baseline shrinkage weight at $\qty{30}{\percent}$ relative tree height and $\kappa_1$ governs the relative-height adjustment ($\kappa_1 \equiv 0$ when calibrated on $d_{0.3H}$ where $h_2/H = 0.30$, whereas $\kappa_1 > 0$ progressively down-weights lower relative measurement heights $h_2/H$ in taller trees). Ordering the two anchor points by height as $h_{\text{low}} < h_{\text{high}}$ and requiring the composite curve to intersect both uniquely determines the upper exponent $b$: via bisection across $H_{\text{ip}}$ for $h_{\text{low}} < H_{\text{ip}} \le h_{\text{high}}$, analytically in the upper segment if $h_{\text{low}} \ge H_{\text{ip}}$, or analytically in the basal segment if $h_{\text{high}} < H_{\text{ip}}$. The corresponding basal shape exponents are modelled solely as functions of tree height:
+\begin{align}
+c_{2,0.3} &= 0.12 + 0.78\,\operatorname{logit}^{-1}\!\big(\gamma_{0} + \gamma_{1}\ln(1 + H)\big), \\
+c_{2,7}   &= 0.12 + 0.78\,\operatorname{logit}^{-1}\!\big(\delta_{0} + \delta_{1}\ln(1 + H)\big).
+\end{align}
+Because neither $w_2$ nor $c_2$ depends on $d_2$, strict volumetric monotonicity ($\partial V / \partial d_2 > 0$) and oscillation-free form-factor behaviour are mathematically guaranteed across all species and tree dimensions.
 
 \subsection{Analytical Volume Integration, Bark Deduction, and Form Factors}
 
-For any stem section $[h_1, h_2]$ within a single segment, stem volume over bark ($V_{\text{ob}}$, in $\unit{m^3}$) is obtained analytically:
+For any stem section $[z_1, z_2]$ lying entirely within a single segment, stem volume over bark ($V_{\text{ob}}$, in $\unit{m^3}$) is obtained analytically:
 \begin{align}
-V_{\text{low}}(h_1, h_2) &= \frac{\pi}{40\,000}\left[c_0^2 h + \frac{2 c_0 c_1 h^{c_2+1}}{c_2+1} + \frac{c_1^2 h^{2c_2+1}}{2c_2+1}\right]_{h_1}^{h_2}, \\
-V_{\text{up}}(h_1, h_2) &= \frac{\pi}{40\,000}\left[d_t^2 h - \frac{2 a d_t (H-h)^{b+1}}{b+1} - \frac{a^2 (H-h)^{2b+1}}{2b+1}\right]_{h_1}^{h_2}.
+  V_{\text{low}}(z_1, z_2) &= \frac{\pi}{40\,000}\left[c_0^2 h + \frac{2 c_0 c_1 h^{c_2+1}}{c_2+1} + \frac{c_1^2 h^{2c_2+1}}{2c_2+1}\right]_{z_1}^{z_2}, \label{eq:vol_low} \\
+\begin{split}
+V_{\text{up}}(z_1, z_2) &= \frac{\pi}{40\,000}\Biggl[d_t^2 h - \frac{2 a d_t (H-h)^{b+1}}{b+1} \\
+&\quad - \frac{a^2 (H-h)^{2b+1}}{2b+1}\Biggr]_{z_1}^{z_2}. \label{eq:vol_up}
+\end{split}
 \end{align}
-Sections spanning $H_{\text{ip}}$ are evaluated piecewise as $V_{\text{low}}(h_1, H_{\text{ip}}) + V_{\text{up}}(H_{\text{ip}}, h_2)$. Merchantable heights $h(d_{\text{target}})$ are obtained in closed form by inverting the respective segment equation.
+Sections spanning $H_{\text{ip}}$ are evaluated piecewise as $V_{\text{low}}(z_1, H_{\text{ip}}) + V_{\text{up}}(H_{\text{ip}}, z_2)$. Conversely, for any target diameter $d_{\text{target}} \in [d_t, c_0]$, the corresponding stem height $h(d_{\text{target}})$ (e.g.\ merchantable height) is obtained in closed form by inverting \cref{eq:taper_profile}:
+\begin{equation}
+h(d_{\text{target}}) =
+\begin{cases}
+H - \left(\dfrac{d_{\text{target}} - d_t}{a}\right)^{\!1/b} & \text{for } d_t \le d_{\text{target}} \le d_{\text{ip}}, \\[10pt]
+\left(\dfrac{d_{\text{target}} - c_0}{c_1}\right)^{\!1/c_2} & \text{for } d_{\text{ip}} < d_{\text{target}} \le c_0.
+\end{cases}
+\end{equation}
 
-Where quadratic double-bark thickness parameters $\text{DBT}(d_{\text{ob}}) = \alpha + \beta d_{\text{ob}} + \gamma d_{\text{ob}}^2$ are available from external literature \citep[e.g.,][]{roessler2008}, diameter under bark is $d_{\text{ub}}(h) = (1-\beta)d_{\text{ob}}(h) - \gamma d_{\text{ob}}(h)^2 - \alpha$. Expanding $d_{\text{ub}}(h)^2 = \sum_{n=0}^4 A_n d_{\text{ob}}(h)^n$ with $A_0=\alpha^2$, $A_1=-2\alpha(1-\beta)$, $A_2=(1-\beta)^2+2\alpha\gamma$, $A_3=-2\gamma(1-\beta)$, and $A_4=\gamma^2$ yields closed-form binomial antiderivatives for wood volume under bark ($V_{\text{ub}}$) and bark volume ($V_{\text{bark}} = V_{\text{ob}} - V_{\text{ub}}$).
-
-The analytical profile also yields the true Hohenadl form factor $f_{0.1H} = V_{\text{total}} / (\frac{\pi}{40\,000}\, d(0.1H)^2 H)$ and the basal form factor $f_0 = V_{\text{total}} / (\frac{\pi}{40\,000}\, c_0^2 H)$ across all tree sizes.
+Where quadratic double-bark thickness equations $\text{DBT}(d_{\text{ob}}) = \alpha + \beta d_{\text{ob}} + \gamma d_{\text{ob}}^2$ are available from external literature \citep[e.g.,][]{roessler2008}, diameter under bark is given by $d_{\text{ub}}(h) = (1-\beta)d_{\text{ob}}(h) - \gamma d_{\text{ob}}(h)^2 - \alpha$. Expanding its square into a fourth-order polynomial yields closed-form binomial antiderivatives for wood volume under bark ($V_{\text{ub}}$) and bark volume ($V_{\text{bark}} = V_{\text{ob}} - V_{\text{ub}}$):
+\begin{equation}
+d_{\text{ub}}(h)^2 = \sum_{n=0}^4 A_n\, d_{\text{ob}}(h)^n,
+\end{equation}
+with coefficients $A_0=\alpha^2$, $A_1=-2\alpha(1-\beta)$, $A_2=(1-\beta)^2+2\alpha\gamma$, $A_3=-2\gamma(1-\beta)$, and $A_4=\gamma^2$. Because unconstrained quadratic bark equations are primarily calibrated on merchantable stem dimensions and can predict unrealistically thin or negative bark near the stem apex, enforcing a biological minimum double-bark thickness $\text{DBT}_{\min} > 0$,
+\begin{equation}
+\text{DBT}(d_{\text{ob}}) = \max\big(\text{DBT}_{\min},\, \alpha + \beta d_{\text{ob}} + \gamma d_{\text{ob}}^2\big),
+\end{equation}
+prevents unphysical values in the upper crown by splitting the integral at the threshold height where $\text{DBT} = \text{DBT}_{\min}$. Alternatively, power-law formulations ($\text{DBT}(d_{\text{ob}}) = \alpha d_{\text{ob}}^\beta$) naturally scale towards zero at the apex without requiring a lower threshold and remain analytically integrable when the exponent $\beta$ is rational or approximated by a low-order polynomial.
 
 \section{Results}
 
-Across all 13 species, evaluated against the section-wise felled-tree reference data, the one-point calibration ($H, d_r$) achieves relative volume residual standard deviations ($\sigma_{V,1}$) between $0.0615$ (\textit{Pinus strobus}) and $0.0961$ (\textit{Pinus cembra}), with mid-stem diameter standard deviations ($\sigma_{d03,1}$) between $0.0374$ and $0.0532$ (\cref{tab:coeffs_1pt}). Incorporating $d_{0.3H}$ via the dedicated two-point calibration (\cref{tab:coeffs_2pt}) reduces volumetric dispersion across almost all species, lowering $\sigma_{V,2}$ to $0.0469$--$0.0560$ in \textit{Populus tremula}, \textit{Pseudotsuga menziesii}, \textit{Larix decidua}, \textit{Pinus nigra}, \textit{Pinus sylvestris}, \textit{Pinus strobus}, and \textit{Picea abies}.
+Evaluated against sectional measurements of felled reference trees across all 20 species, the one-point calibration ($H, d_r$) achieves relative volume residual standard deviations ($\sigma_{V,1}$) ranging from $0.0618$ (\textit{Acer} spp.\ and \textit{Pinus strobus}) to $0.1111$ (\textit{Chamaecyparis} spp.), alongside relative diameter residual standard deviations at $0.3H$ ($\sigma_{d03,1}$) of $0.0282$--$0.0576$ (\cref{tab:coeffs_1pt}). Incorporating $d_{0.3H}$ via the three-parameter relative two-point calibration across the identical full dataset (\cref{tab:coeffs_2pt}) substantially reduces volumetric dispersion across all 20 species, lowering $\sigma_{V,0.3}$ to $0.0310$--$0.0696$ (including $0.0338$ in \textit{Picea abies}, $0.0340$ in \textit{Larix decidua}, and $0.0437$ in \textit{Pinus sylvestris}).
 
-Across tree heights from $0.2$ to $\qty{40}{m}$, the true Hohenadl form factor $f_{0.1H}$ transitions smoothly from juvenile dynamics to species-specific mature ranges between $0.44$ and $0.60$ (\cref{fig:form_factors_piab,fig:form_factors_others}). For very small seedlings ($H \to \qty{0.2}{m}$), as illustrated for \textit{Picea abies} (\cref{fig:form_factors_piab}), $f_{0.1H}$ rises steeply to $0.56$--$0.77$ because the finite apical bud diameter ($d_t > 0$) produces a nearly cylindrical upper shoot while basal root flare below $0.1H$ ($d(0) > d(0.1H)$) adds volume beyond the reference cylinder at $0.1H$; by contrast, the basal form factor $f_0$ remains strictly bounded below $1.0$ throughout. Furthermore, $f_{0.1H}$ exhibits low sensitivity to upper-stem slenderness $\text{HD}_{0.1H} = 0.9H / (d_{0.1H} - d_t)$ in broadleaves (except \textit{Fagus sylvatica}) and most pines, whereas pronounced buttress flare in stocky versus slender stems in conifers such as \textit{Picea abies}, \textit{Abies alba}, and \textit{Larix decidua} produces a biologically consistent stratification (\cref{fig:form_factors_others}).
+For trees with $H \ge \qty{10.0}{m}$ where the fixed-height upper-stem diameter $d_7$ at $\qty{7.0}{m}$ is available (\cref{tab:coeffs_d7}), the four-parameter centred shrinkage formulation eliminates tall-tree bias and reduces $\sigma_{V,7}$ to $0.0248$--$0.0699$ across all coniferous and broadleaved species (including $0.0339$ in \textit{Picea abies}, $0.0503$ in \textit{Pinus sylvestris}, and $0.0441$ in \textit{Fagus sylvatica}). Evaluated on the identical $H \ge \qty{10.0}{m}$ subset using their full-range parameters, the one-point and $d_{0.3H}$ calibrations yield $\sigma_{V,1}$ of $0.0596$--$0.1024$ and $\sigma_{V,0.3}$ of $0.0262$--$0.0495$, respectively (noting that only the $d_7$ model was calibrated exclusively on trees with $H \ge \qty{10.0}{m}$). This confirms that $d_{0.3H}$ provides slightly tighter upper-bound control across species, while $d_7$ captures nearly the same volumetric accuracy gain using a fixed-height measurement. Five-fold cross-validation confirms that out-of-sample error dispersion ($\sigma_{V,\text{CV}}$) closely matches the in-sample calibration metrics across all species and sample sizes (\cref{tab:coeffs_1pt,tab:coeffs_2pt,tab:coeffs_d7}).
 
 \begin{table*}[htbp]
 \centering
-% \small % Optional: uncomment if the table exceeds the text width
-\caption{Estimated coefficients for the inflection point height ($H_{\text{ip}}$), upper shaft exponent ($b$), and basal exponent ($c_2$), along with relative residual standard deviations for total volume ($\sigma_{V,1}$) and diameter at $0.3H$ ($\sigma_{d03,1}$) under one-point calibration ($H, d_r$).}
+\caption{Estimated coefficients for the inflection point height ($H_{\text{ip}}$), upper shaft exponent ($b$), and basal exponent ($c_2$), along with in-sample and five-fold cross-validated relative residual standard deviations for total volume ($\sigma_{V,1}$, $\sigma_{V,1,\text{CV}}$) and diameter at $0.3H$ ($\sigma_{d03,1}$) under one-point calibration ($H, d_r$).}
 \label{tab:coeffs_1pt}
-\begin{tabular}{l rr rrr rrr cc}
+\begin{tabular}{l rr rrr rrr ccc}
 \toprule
-& \multicolumn{2}{c}{$H_{\text{ip}}$} & \multicolumn{3}{c}{Upper exponent $b$} & \multicolumn{3}{c}{Basal exponent $c_2$} & \multicolumn{2}{c}{Rel. Std. Dev.} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-6} \cmidrule(lr){7-9} \cmidrule(lr){10-11}
-Code & $\alpha_{\text{ip}}$ & $\beta_{\text{ip}}$ & $\beta_{b,0}$ & $\beta_{b,1}$ & $\beta_{b,2}$ & $\beta_{c_2,0}$ & $\beta_{c_2,1}$ & $\beta_{c_2,2}$ & $\sigma_{V,1}$ & $\sigma_{d03,1}$ \\
+& \multicolumn{2}{c}{$H_{\text{ip}}$} & \multicolumn{3}{c}{Upper exponent $b$} & \multicolumn{3}{c}{Basal exponent $c_2$} & \multicolumn{3}{c}{Rel. Std. Dev.} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6} \cmidrule(lr){7-9} \cmidrule(lr){10-12}
+Code & $\alpha_{\text{ip}}$ & $\beta_{\text{ip}}$ & $\beta_{b,0}$ & $\beta_{b,1}$ & $\beta_{b,2}$ & $\beta_{c_2,0}$ & $\beta_{c_2,1}$ & $\beta_{c_2,2}$ & $\sigma_{V,1}$ & $\sigma_{V,1,\text{CV}}$ & $\sigma_{d03,1}$ \\
 \midrule
-PiAb & 1.8104 & 0.3590 & -4.3246 & 21.6553 & 1.0848 & 4.5067 & -2.7016 & 0.9344 & 0.0688 & 0.0440 \\
-AbAl & 0.1143 & 1.0235 & -3.7661 & 17.1427 & 0.9182 & 1.4064 & -1.4706 & 0.6359 & 0.0753 & 0.0459 \\
-PiSy & 20.0000 & 0.0324 & 0.7135 & 0.6568 & 0.0481 & 3.9412 & -2.3742 & 0.8503 & 0.0724 & 0.0442 \\
-LaDe & 4.3932 & 0.1935 & -2.7631 & 15.2443 & 0.8107 & 3.8624 & -1.5077 & 0.0296 & 0.0815 & 0.0523 \\
-PiSt & 0.6770 & 0.5564 & -1.1896 & 8.5896 & 0.3518 & 3.8110 & -0.9521 & -0.3926 & 0.0615 & 0.0384 \\
-PsMe & 0.0559 & 1.1500 & -0.9215 & 3.2925 & 0.5307 & 1.9742 & -1.2851 & 0.4441 & 0.0712 & 0.0430 \\
-PiCe & 0.0533 & 1.1500 & 0.8029 & 1.0820 & -0.0188 & 3.9553 & -1.9531 & 0.4092 & 0.0961 & 0.0532 \\
-PiNi & 6.7612 & 0.1257 & -1.2001 & -0.1974 & 0.5322 & -5.2863 & 0.0964 & 1.3373 & 0.0781 & 0.0471 \\
+PiAb & 1.8104 & 0.3590 & -4.8380 & 21.1273 & 1.3035 & 12.6104 & 5.1364 & -7.6961 & 0.0688 & 0.0686 & 0.0422 \\
+AbAl & 0.1500 & 0.9468 & -5.4767 & 25.4514 & 1.3096 & 0.1854 & -0.6681 & -0.9167 & 0.0771 & 0.0760 & 0.0452 \\
+PiSy & 3.5194 & 0.1500 & -0.0950 & 2.8227 & 0.2740 & 6.1584 & -1.7073 & -0.3100 & 0.0732 & 0.0733 & 0.0443 \\
+LaDe & 4.3932 & 0.1935 & -2.1600 & 11.1569 & 0.7310 & 10.6085 & 3.4870 & -6.0336 & 0.0800 & 0.0809 & 0.0506 \\
+PiSt & 0.6770 & 0.5564 & -1.1719 & 6.3766 & 0.3963 & 6.5055 & -0.0057 & -1.7366 & 0.0618 & 0.0626 & 0.0377 \\
+PsMe & 0.1500 & 0.8762 & -1.4691 & 2.3351 & 0.7372 & 2.8018 & 0.4876 & -1.2787 & 0.0719 & 0.0724 & 0.0423 \\
+PiCe & 0.1500 & 0.8300 & 0.7401 & 0.6449 & 0.0185 & 4.7587 & -0.7011 & 0.0024 & 0.0891 & 0.0902 & 0.0496 \\
+PiNi & 5.6077 & 0.1500 & -1.4346 & -0.1071 & 0.5868 & -5.2381 & 0.1864 & 0.4389 & 0.0781 & 0.0808 & 0.0476 \\
+ThPl & 0.1500 & 0.8405 & -2.9320 & -0.0843 & 1.1100 & -0.8011 & 0.0819 & 0.1359 & 0.1024 & 0.1106 & 0.0576 \\
+PiMu & 0.1500 & 0.8355 & 0.5130 & 0.0932 & -0.1485 & -0.7222 & 0.0096 & 0.0463 & 0.0675 & 0.0701 & 0.0282 \\
+AbGr & 4.0211 & 0.2114 & -0.6126 & -0.0170 & 0.2247 & -1.0597 & 0.0126 & 0.0007 & 0.0626 & 0.0646 & 0.0403 \\
+ChSp & 2.4303 & 0.1500 & -1.0407 & -0.0085 & 0.2924 & -1.7404 & 0.0222 & 0.0457 & 0.1111 & 0.1208 & 0.0484 \\
 \midrule
-FaSy & 6.7476 & 0.1219 & -1.2542 & 9.2704 & 0.3969 & 2.3746 & -1.5819 & 0.6059 & 0.0826 & 0.0497 \\
-QuSp & 0.0656 & 1.1500 & -0.3625 & 6.7021 & 0.1286 & -1.3597 & 0.4771 & -0.2995 & 0.0724 & 0.0410 \\
-FrSp & 20.0000 & 0.0296 & 0.9849 & 0.3159 & -0.0744 & -0.9338 & -1.3784 & 1.6837 & 0.0768 & 0.0506 \\
-AcSp & 3.4937 & 0.0200 & 0.8204 & 0.0268 & 0.0740 & -3.5112 & -0.0231 & 0.5244 & 0.0617 & 0.0374 \\
-PoTr & 7.5573 & 0.0200 & 0.5793 & 0.0379 & 0.2702 & -1.3330 & -0.2464 & 0.1891 & 0.0697 & 0.0456 \\
+FaSy & 5.2195 & 0.1500 & -1.9775 & 16.0706 & 0.5255 & 1.9633 & -2.7408 & 0.1885 & 0.0790 & 0.0785 & 0.0491 \\
+QuSp & 0.1500 & 0.9036 & -0.7010 & 5.3098 & 0.2638 & -1.0483 & 0.6681 & 0.7036 & 0.0710 & 0.0712 & 0.0413 \\
+JuRe & 0.1714 & 0.9500 & -2.2069 & 0.0744 & 1.2072 & -4.7807 & 0.2204 & 1.1808 & 0.0770 & 0.0776 & 0.0521 \\
+PoTr & 1.4383 & 0.1693 & 1.1180 & 0.0189 & 0.2944 & -0.3232 & -0.5021 & 0.4009 & 0.0729 & 0.0733 & 0.0467 \\
+FrSp & 5.6667 & 0.1500 & -0.2698 & 0.1464 & 0.2984 & -1.7679 & 0.4031 & 0.7977 & 0.0741 & 0.0751 & 0.0503 \\
+BePe & 2.2448 & 0.3787 & -0.2252 & -0.0259 & 0.3829 & -0.8365 & -0.0228 & -0.0685 & 0.0831 & 0.0849 & 0.0525 \\
+AcSp & 1.4383 & 0.1693 & 0.7953 & -0.0007 & 0.0951 & -2.1863 & 0.0740 & 0.1611 & 0.0618 & 0.0647 & 0.0375 \\
+CaSa & 4.1547 & 0.1500 & 0.1219 & -0.0536 & 0.4368 & -1.5633 & -0.2537 & -0.2093 & 0.0911 & 0.0912 & 0.0529 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
-\caption{Estimated GLM coefficients for the basal exponent $c_2$ and relative volume residual standard deviation ($\sigma_{V,2}$) under two-point calibration ($H, d_r, d_{0.3H}$).}
+\caption{Estimated coefficients for the basal exponent $c_2$, shrinkage parameter $\kappa_{0,0.3}$, and in-sample as well as five-fold cross-validated relative volume residual standard deviations ($\sigma_{V,0.3}$, $\sigma_{V,0.3,\text{CV}}$) under two-point calibration using $d_{0.3H}$ ($H, d_r, d_{0.3H}$).}
 \label{tab:coeffs_2pt}
-\begin{tabular}{l rrrr c}
+\begin{tabular}{l rrr cc}
 \toprule
-& \multicolumn{4}{c}{Basal exponent $c_2$ (2-point)} & \\
-\cmidrule(lr){2-5}
-Code & $\gamma_0$ & $\gamma_1$ & $\gamma_2$ & $\gamma_3$ & $\sigma_{V,2}$ \\
+& \multicolumn{2}{c}{Basal exponent $c_2$ ($d_{0.3H}$)} & Shrinkage & \multicolumn{2}{c}{Rel. Std. Dev.} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-4} \cmidrule(lr){5-6}
+Code & $\gamma_0$ & $\gamma_1$ & $\kappa_{0,0.3}$ & $\sigma_{V,0.3}$ & $\sigma_{V,0.3,\text{CV}}$ \\
 \midrule
-PiAb & -17.3262 & -1.9630 & 0.1407 & 29.4127 & 0.0560 \\
-AbAl & -6.9306 & -1.2989 & 0.4781 & 11.6427 & 0.0791 \\
-PiSy & -0.9090 & -0.9060 & 0.6750 & 0.9742 & 0.0520 \\
-LaDe & -6.3790 & -1.0378 & 0.4161 & 9.9905 & 0.0515 \\
-PiSt & -5.0983 & -1.4214 & 0.6271 & 9.4976 & 0.0546 \\
-PsMe & 0.4708 & 1.0625 & -1.5031 & 0.8705 & 0.0487 \\
-PiCe & 1.0087 & -0.0827 & -0.3046 & 0.2587 & 0.0751 \\
-PiNi & -1.3976 & 0.1374 & 0.0651 & 0.0080 & 0.0515 \\
+PiAb & 18.8517 & -5.6111 & -0.2548 & 0.0338 & 0.0336 \\
+AbAl & 12.6259 & -4.6295 & -0.2992 & 0.0500 & 0.0495 \\
+PiSy & 3.9704 & -2.4333 & -0.8997 & 0.0437 & 0.0442 \\
+LaDe & 9.2381 & -3.6541 & 0.0711 & 0.0340 & 0.0343 \\
+PiSt & 7.3866 & -2.5175 & -0.3184 & 0.0332 & 0.0336 \\
+PsMe & 9.7252 & -3.6067 & -0.1214 & 0.0355 & 0.0361 \\
+PiCe & 1.0102 & -0.4322 & 0.0643 & 0.0456 & 0.0462 \\
+PiNi & -2.9645 & -0.4382 & -0.5109 & 0.0369 & 0.0388 \\
+ThPl & -0.7357 & -0.1032 & 0.1088 & 0.0459 & 0.0465 \\
+PiMu & -3.0557 & -0.0170 & -0.0112 & 0.0487 & 0.0504 \\
+AbGr & 0.3966 & 0.2506 & -1.1496 & 0.0310 & 0.0330 \\
+ChSp & 0.0140 & 0.1183 & -0.3429 & 0.0696 & 0.0742 \\
 \midrule
-FaSy & -8.0922 & -0.9691 & 0.3188 & 13.2746 & 0.0758 \\
-QuSp & -7.4788 & 0.5767 & -0.3985 & 8.9715 & 0.0727 \\
-FrSp & -2.6105 & 0.5922 & 0.2495 & 0.0977 & 0.0635 \\
-AcSp & -0.1541 & -0.0279 & -0.1442 & -0.0223 & 0.0580 \\
-PoTr & -0.9340 & -0.0716 & -0.0928 & -0.0336 & 0.0469 \\
+FaSy & -10.1491 & 4.0470 & -0.1288 & 0.0518 & 0.0525 \\
+QuSp & 1.1831 & 0.6208 & -0.5574 & 0.0441 & 0.0442 \\
+JuRe & -2.6994 & -0.5691 & -0.8898 & 0.0517 & 0.0529 \\
+PoTr & -3.7702 & 0.1038 & 0.3626 & 0.0367 & 0.0370 \\
+FrSp & -3.3431 & 0.8518 & 0.0185 & 0.0426 & 0.0447 \\
+BePe & -1.6855 & 0.1167 & 0.4311 & 0.0370 & 0.0378 \\
+AcSp & -2.9490 & -0.0035 & -0.0502 & 0.0420 & 0.0430 \\
+CaSa & -2.5494 & -0.4833 & 0.1575 & 0.0542 & 0.0558 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{form_factors_piab.pdf}
-  \caption{Predicted true Hohenadl form factors $f_{0.1H} \in [0.4, 0.8]$ for Norway spruce (\textit{Picea abies}, \texttt{PiAb}) across total tree heights $H \in [0.2, 40]\,\unit{m}$ and upper-stem slenderness ratios $\text{HD}_{0.1H} = 0.9H / (d_{0.1H} - d_t) \in \{35, 65, 100, 150\}$, illustrating the steep increase towards small seedling heights ($H \to \qty{0.2}{m}$) caused by finite apical bud thickness ($d_t > 0$) and basal root flare.}
-  \label{fig:form_factors_piab}
-\end{figure}
+\begin{table*}[htbp]
+\centering
+\caption{Sample sizes ($n_{d7}$), estimated coefficients for the basal exponent $c_2$, shrinkage parameters $\kappa_{0,7}$ and $\kappa_{1,7}$, and relative volume residual standard deviations evaluated on the $H \ge \qty{10.0}{m}$ subset for the one-point ($\sigma_{V,1}^{(10)}$), relative two-point ($\sigma_{V,0.3}^{(10)}$), and fixed-height two-point ($\sigma_{V,7}$, $\sigma_{V,7,\text{CV}}$) calibrations.}
+\label{tab:coeffs_d7}
+\begin{tabular}{l r rr rr cccc}
+\toprule
+& & \multicolumn{2}{c}{Basal exponent $c_2$ ($d_7$)} & \multicolumn{2}{c}{Shrinkage} & \multicolumn{4}{c}{Rel. Std. Dev. ($H \ge \qty{10.0}{m}$)} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-10}
+Code & $n_{d7}$ & $\delta_0$ & $\delta_1$ & $\kappa_{0,7}$ & $\kappa_{1,7}$ & $\sigma_{V,1}^{(10)}$ & $\sigma_{V,0.3}^{(10)}$ & $\sigma_{V,7}$ & $\sigma_{V,7,\text{CV}}$ \\
+\midrule
+PiAb & 14\,231 & 21.2940 & -6.5171 & -0.6942 & 8.3181 & 0.0697 & 0.0335 & 0.0339 & 0.0353 \\
+AbAl & 6\,915 & -4.9589 & -0.9649 & -0.9787 & 19.9231 & 0.0768 & 0.0495 & 0.0574 & 0.0544 \\
+PiSy & 1\,480 & 14.1516 & -5.2889 & -1.4016 & 12.3776 & 0.0746 & 0.0423 & 0.0503 & 0.0504 \\
+LaDe & 1\,565 & 9.4292 & -3.9034 & -0.0622 & 16.8870 & 0.0802 & 0.0329 & 0.0395 & 0.0396 \\
+PiSt & 830 & 5.4552 & -2.2559 & -0.5960 & 10.3638 & 0.0617 & 0.0326 & 0.0316 & 0.0318 \\
+PsMe & 598 & -4.0086 & -0.6153 & -0.3754 & 15.3836 & 0.0720 & 0.0355 & 0.0432 & 0.0442 \\
+PiCe & 142 & 2.4249 & -0.1275 & 0.2545 & 2.8690 & 0.1021 & 0.0450 & 0.0379 & 0.0387 \\
+PiNi & 129 & -3.4616 & -0.2947 & -0.1299 & 1.2316 & 0.0781 & 0.0369 & 0.0369 & 0.0381 \\
+ThPl & 77 & 0.9980 & -0.1184 & 0.5966 & -0.5706 & 0.1024 & 0.0459 & 0.0402 & 0.0413 \\
+PiMu & 46 & 1.1355 & -0.1020 & 0.9937 & 0.0045 & 0.0596 & 0.0288 & 0.0248 & 0.0258 \\
+AbGr & 55 & -0.1872 & 0.4443 & -0.8090 & 0.1454 & 0.0611 & 0.0262 & 0.0312 & 0.0330 \\
+ChSp & 50 & 1.2007 & -0.0626 & 0.1141 & 1.3397 & 0.0993 & 0.0453 & 0.0398 & 0.0428 \\
+\midrule
+FaSy & 7\,311 & 4.2191 & -1.7032 & -0.4942 & 4.7495 & 0.0707 & 0.0432 & 0.0441 & 0.0440 \\
+QuSp & 1\,742 & 6.0424 & -1.9686 & -0.6358 & 4.5025 & 0.0697 & 0.0421 & 0.0420 & 0.0420 \\
+JuRe & 167 & -2.9710 & -0.2936 & 1.2925 & -3.0182 & 0.0749 & 0.0472 & 0.0588 & 0.0600 \\
+PoTr & 213 & -2.3458 & -0.1829 & -0.1709 & 0.8283 & 0.0730 & 0.0365 & 0.0397 & 0.0400 \\
+FrSp & 147 & -2.5373 & 0.4783 & -0.1663 & 1.4953 & 0.0741 & 0.0433 & 0.0400 & 0.0420 \\
+BePe & 93 & -3.6469 & 0.6731 & 1.5498 & -0.1484 & 0.0839 & 0.0371 & 0.0360 & 0.0376 \\
+AcSp & 91 & -2.4682 & 0.1626 & -1.3329 & 1.0964 & 0.0624 & 0.0409 & 0.0440 & 0.0454 \\
+CaSa & 35 & -0.8354 & -0.2197 & 2.2722 & 0.0288 & 0.0932 & 0.0447 & 0.0699 & 0.0711 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+To evaluate profile geometry across all tree sizes, the true Hohenadl form factor ($f_{0.1H}$) and the basal form factor ($f_0$) are computed from the analytical total stem volume $V(0, H)$ as:
+\begin{align}
+f_{0.1H} &= \frac{V(0, H)}{\frac{\pi}{40\,000}\, d(0.1H)^2 H}, &
+f_0 &= \frac{V(0, H)}{\frac{\pi}{40\,000}\, c_0^2 H}.
+\end{align}
+Across tree heights from \qtyrange{0.2}{40}{m}, $f_{0.1H}$ of the one-point calibration transitions smoothly from a common juvenile trajectory ($H < \qty{1.3}{m}$, where $\text{DBH}$ is undefined and $d_r = d_t + H$) into species-specific mature ranges between $0.43$ and $0.65$ without curve crossings or numerical singularities (\cref{fig:form_factors_1pt}). For very small seedlings ($H \to \qty{0.2}{m}$), $f_{0.1H}$ rises steeply to $0.65$--$0.84$ in conifers and $0.56$--$0.84$ in broadleaves because the finite apical bud diameter ($d_t > 0$) produces a nearly cylindrical upper shoot while basal root flare below $0.1H$ ($d(0) > d(0.1H)$) adds volume beyond the reference cylinder at $0.1H$. By contrast, $f_0$ remains strictly bounded below $1.0$ throughout. Dashed segments beyond each species observed maximum height ($H_{\max}$) confirm stable extrapolation up to $H = \qty{40}{m}$.
 
 \begin{figure*}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{form_factors_others.pdf}
-  \caption{Predicted true Hohenadl form factors $f_{0.1H} \in [0.4, 0.8]$ across total tree heights $H \in [0.2, 40]\,\unit{m}$ and upper-stem slenderness ratios $\text{HD}_{0.1H} = 0.9H / (d_{0.1H} - d_t) \in \{35, 65, 100, 150\}$ for the remaining 12 European tree species and species groups.}
-  \label{fig:form_factors_others}
+  \includegraphics[width=0.96\textwidth]{form_factors_all_1pt.pdf}
+  \caption{Predicted true Hohenadl form factors ($f_{0.1H}$, total stem volume from $h = \qty{0}{m}$ to $H$) of the one-point calibration across total tree height $H$ for all 20 tree species (conifers in rows 1--3, broadleaves in rows 4--5). For $H < \qty{1.3}{m}$ (grey curve), a single juvenile trajectory ($d_r = d_t + H$, corresponding to a slenderness ratio of $\text{HD} = 100$) applies; for $H \ge \qty{1.3}{m}$, curves fan out across four upper-stem slenderness classes $\text{HD}_{0.1H} = 90\,H / (d_{0.1H} - d_t)$ (with $H$ in $\unit{m}$ and $d$ in $\unit{cm}$) via a smooth cosine transition between $H = \qty{1.3}{m}$ (where $\text{DBH} = d_t$) and $H = \qty{4.0}{m}$. Solid segments span the observed height range up to $H_{\max}$, whereas dashed segments illustrate extrapolation up to $H = \qty{40}{m}$.}
+  \label{fig:form_factors_1pt}
+\end{figure*}
+
+Under two-point calibration ($\pm\qty{8}{\percent}$ diameter perturbation in $d_{0.3H}$ or $d_7$ relative to the one-point baseline), predicted form factors fan out smoothly across all 20 species without curve crossings or oscillations (\cref{fig:form_factors_d03,fig:form_factors_d7}). For the relative upper-stem calibration ($d_{0.3H}$, illustrated for $H \ge \qty{6.0}{m}$; \cref{fig:form_factors_d03}), the perturbation bands remain nearly uniform across tree heights because the measurement point scales proportionally with $H$. By contrast, for the fixed-height calibration ($d_7$, valid for $H \ge \qty{10.0}{m}$; \cref{fig:form_factors_d7}), height-dependent sensitivity reflects the interplay between measurement position and species-specific shrinkage: in well-sampled tall conifers with strong relative-height down-weighting ($\kappa_{1,7} \gg 0$, such as \texttt{AbAl}, \texttt{PiSy}, and \texttt{LaDe}), the perturbation bands remain controlled or narrow slightly in taller trees, whereas in species with weak or negative $\kappa_{1,7}$ (such as \texttt{PiCe}, \texttt{QuSp}, or \texttt{FrSp}), the fan widens with height because $\qty{7.0}{m}$ shifts into the volume-dominant lower stem. Within each species observed height range (darker segments), all curves remain strictly ordered; faded segments beyond $H_{\max}$ indicate where extrapolation should be applied with caution for low-stature species such as \textit{Pinus mugo} (\texttt{PiMu}) or \textit{Juglans regia} (\texttt{JuRe}).
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{form_factors_all_d03.pdf}
+  \caption{Predicted true Hohenadl form factors ($f_{0.1H}$) of the relative two-point calibration ($d_{0.3H}$, shown for $H \ge \qty{6.0}{m}$, vertical dash-dotted line) across total tree height $H$, four slenderness classes ($\text{HD}_{0.1H}$), and upper-stem diameter perturbations of $\pm\qty{8}{\percent}$ (dotted: $-\qty{8}{\percent}$, solid: baseline, dashed: $+\qty{8}{\percent}$) for all 20 tree species. Darker segments span the observed height range up to $H_{\max}$, whereas faded segments indicate extrapolation up to $H = \qty{40}{m}$.}
+  \label{fig:form_factors_d03}
+\end{figure*}
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{form_factors_all_d7.pdf}
+  \caption{Predicted true Hohenadl form factors ($f_{0.1H}$) of the fixed-height two-point calibration ($d_7$, valid for $H \ge \qty{10.0}{m}$, vertical dash-dotted line) across total tree height $H$, four slenderness classes ($\text{HD}_{0.1H}$), and upper-stem diameter perturbations of $\pm\qty{8}{\percent}$ (dotted: $-\qty{8}{\percent}$, solid: baseline, dashed: $+\qty{8}{\percent}$) for all 20 tree species. Darker segments span the observed height range up to $H_{\max}$, whereas faded segments indicate extrapolation up to $H = \qty{40}{m}$.}
+  \label{fig:form_factors_d7}
+\end{figure*}
+
+To inspect potential residual trends across tree dimensions and stem shapes in detail, relative volume estimation errors for Norway spruce (\texttt{PiAb}) are evaluated across diameter at breast height ($\text{DBH}$), total tree height ($H$), the true form quotient ($q_{0.6} = d_{0.6H}/d_{0.1H}$), and reference stem volume ($V$) (\cref{fig:residuals_piab}). Under one-point calibration ($\text{DBH}, H$), median relative errors remain close to zero across all four variables, while the $\qty{90}{\percent}$ error band (5th--95th percentiles) spans approximately $\pm\qty{10}{\percent}$ and exhibits no systematic drift across the stem-form gradient ($q_{0.6} = 0.55\text{--}0.75$). Incorporating an upper-stem diameter substantially tightens the residual dispersion across the entire size and form spectrum: the $d_{0.3H}$ calibration narrows the $\qty{90}{\percent}$ error band to roughly $\pm\qty{4}{\percent}\text{--}\qty{5}{\percent}$ with only a slight positive offset ($\approx \qty{2}{\percent}$) in small stems ($\text{DBH} < \qty{20}{cm}$), while the fixed-height $d_7$ calibration ($H \ge \qty{10.0}{m}$) achieves a comparably tight dispersion with minor positive median deviations of $\qtyrange{1}{2}{\percent}$ in intermediate tree heights ($\qtyrange{13}{22}{m}$).
+
+Across all 20 tree species, evaluating binned error medians and interquartile ranges against $\text{DBH}$, total height $H$, and reference volume $V$ confirms that all three calibration modes remain closely centred around zero without systematic size- or volume-dependent bias (\cref{fig:residuals_dbh,fig:residuals_h,fig:residuals_vol}). For well-sampled species, median relative errors generally remain within $\pm\qty{3}{\percent}$, whereas species with small sample sizes (such as \texttt{ThPl}, \texttt{ChSp}, or \texttt{CaSa}) display larger bin-to-bin fluctuations of up to $\pm\qty{5}{\percent}\text{--}\qty{8}{\percent}$. Across all species and dimension classes, the two-point calibrations consistently narrow the interquartile error bands compared to the one-point baseline.
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{residuals_piab_4axes.jpg}
+  \caption{Relative stem volume estimation errors $(V_{\text{est}} - V_{\text{ref}}) / V_{\text{ref}}$ for Norway spruce (\textit{Picea abies}, \texttt{PiAb}) across diameter at breast height ($\text{DBH}$), total tree height ($H$), true form quotient ($q_{0.6} = d_{0.6H}/d_{0.1H}$), and reference stem volume ($V$, logarithmic scale). Rows compare the one-point calibration ($\text{DBH}, H$; top), relative two-point calibration ($d_{0.3H}$; middle), and fixed-height two-point calibration ($d_7$ for $H \ge \qty{10.0}{m}$; bottom). Solid and dashed black lines indicate the binned median and the 5th and 95th percentiles, respectively.}
+  \label{fig:residuals_piab}
+\end{figure*}
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{residuals_all_dbh.pdf}
+  \caption{Relative volume estimation error $(V_{\text{est}} - V_{\text{ref}})/V_{\text{ref}}$ across diameter at breast height ($\text{DBH}$) for all 20 tree species and calibration modes: one-point ($\text{DBH}, H$; dark blue), relative two-point ($d_{0.3H}$; teal), and fixed-height two-point ($d_7$; crimson). Solid lines indicate binned medians and shaded ribbons represent the interquartile range (25th--75th percentiles).}
+  \label{fig:residuals_dbh}
+\end{figure*}
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{residuals_all_h.pdf}
+  \caption{Relative volume estimation error $(V_{\text{est}} - V_{\text{ref}})/V_{\text{ref}}$ across total tree height ($H$) for all 20 tree species and calibration modes: one-point ($\text{DBH}, H$; dark blue), relative two-point ($d_{0.3H}$; teal), and fixed-height two-point ($d_7$; crimson). Solid lines indicate binned medians and shaded ribbons represent the interquartile range (25th--75th percentiles).}
+  \label{fig:residuals_h}
+\end{figure*}
+
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{residuals_all_vol.pdf}
+  \caption{Relative volume estimation error $(V_{\text{est}} - V_{\text{ref}})/V_{\text{ref}}$ across reference stem volume ($V$, logarithmic scale) for all 20 tree species and calibration modes: one-point ($\text{DBH}, H$; dark blue), relative two-point ($d_{0.3H}$; teal), and fixed-height two-point ($d_7$; crimson). Solid lines indicate binned medians and shaded ribbons represent the interquartile range (25th--75th percentiles).}
+  \label{fig:residuals_vol}
 \end{figure*}
 
 \subsection{Worked Example}
 \label{sec:worked_example}
 
-To illustrate the step-by-step application of the model, consider a Norway spruce (\textit{Picea abies}, \texttt{PiAb}) with total height $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, and an optional upper-stem diameter $d_{0.3H} = \qty{26.8}{cm}$ measured at $h_2 = 0.3 \cdot 24.0 = \qty{7.2}{m}$.
+To illustrate the step-by-step application of the model, consider a Norway spruce (\textit{Picea abies}, \texttt{PiAb}) with total height $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, and optional upper-stem diameters $d_{0.3H} = \qty{26.8}{cm}$ measured at $h_2 = 0.3 \cdot 24.0 = \qty{7.2}{m}$ or $d_7 = \qty{27.0}{cm}$ measured at $h_2 = \qty{7.0}{m}$.
 
-Since $H \ge \qty{1.3}{m}$, the terminal shoot diameter and the continuous reference diameter are:
+Since $H \ge \qty{1.3}{m}$ and $\text{DBH} \ge d_{t,\max}$, the terminal shoot diameter, continuous reference diameter, and breast-height anchor are:
 \begin{align*}
 d_t &= d_{t,\max} = \qty{0.80}{cm}, \\
-d_r &= \text{DBH} + 1.3 = 32.0 + 1.3 = \qty{33.30}{cm}.
+d_r &= 32.0 + 1.3 = \qty{33.30}{cm}, \\
+h_1 &= \qty{1.3}{m}, \qquad d_1 = \qty{32.0}{cm}.
 \end{align*}
 Using the species-specific inflection parameters from \cref{tab:coeffs_1pt} ($\alpha_{\text{ip}} = 1.8104$, $\beta_{\text{ip}} = 0.3590$), the inflection point height is calculated as:
 \begin{equation*}
@@ -261,194 +420,180 @@ H_{\text{ip}} = 1.8104 \cdot (1 + 24.0)^{0.3590} - 1.8104 = \qty{3.9392}{m}.
 \end{equation*}
 
 \paragraph{1. One-Point Calibration ($H$ and $d_r$):}
-
-Taking the one-point coefficients for \texttt{PiAb} from \cref{tab:coeffs_1pt} ($\beta_{b} = (-4.3246, 21.6553, 1.0848)$ and $\beta_{c_2} = (4.5067, -2.7016, 0.9344)$), the shape exponents are obtained via the inverse logit function:
+Taking the one-point coefficients for \texttt{PiAb} from \cref{tab:coeffs_1pt} ($\beta_{b} = (-4.8380, 21.1273, 1.3035)$ and $\beta_{c_2} = (12.6104, 5.1364, -7.6961)$), the shape exponents are obtained via the inverse-logit function:
 \begin{align*}
-b &= \operatorname{logit}^{-1}\!\left(-4.3246 + \frac{21.6553}{24.0} + 1.0848 \ln(1 + 33.30)\right) \\
-  &= \operatorname{logit}^{-1}(0.4126) = \frac{1}{1 + e^{-0.4126}} = 0.6017, \\[4pt]
-c_2 &= \operatorname{logit}^{-1}\!\left(4.5067 - 2.7016 \ln(1 + 24.0) + 0.9344 \ln(1 + 33.30)\right) \\
-    &= \operatorname{logit}^{-1}(-0.8862) = \frac{1}{1 + e^{0.8862}} = 0.2919.
+b &= \operatorname{logit}^{-1}\!\left(-4.8380 + \frac{21.1273}{24.0} + 1.3035 \ln(1 + 33.30)\right) \\
+  &= \operatorname{logit}^{-1}(0.6504) = \frac{1}{1 + e^{-0.6504}} = 0.6571, \\[4pt]
+c_2 &= \operatorname{logit}^{-1}\!\left(12.6104 + 5.1364 \ln(1 + 24.0) - 7.6961 \ln(1 + 33.30)\right) \\
+    &= \operatorname{logit}^{-1}(1.9370) = \frac{1}{1 + e^{-1.9370}} = 0.8740.
 \end{align*}
-Since $h_1 = \qty{1.3}{m} \le H_{\text{ip}}$ ($\qty{3.9392}{m}$), the auxiliary coupling factor $\Omega$ is evaluated first to ensure exact passage through $(1.3, \qty{32.0}{cm})$:
+Since $h_1 = \qty{1.3}{m} < H_{\text{ip}}$ ($\qty{3.9392}{m}$), the auxiliary coupling factor $\Omega$ is evaluated first to ensure exact passage through $(1.3, \qty{32.0}{cm})$:
 \begin{equation*}
-\Omega = \frac{0.6017 \cdot 3.9392}{0.2919 \cdot (24.0 - 3.9392)} \left[1 - \left(\frac{1.3}{3.9392}\right)^{0.2919}\right] = 0.1119.
+\Omega = \frac{0.6571 \cdot 3.9392}{0.8740 \cdot (24.0 - 3.9392)} \left[1 - \left(\frac{1.3}{3.9392}\right)^{0.8740}\right] = 0.0916.
 \end{equation*}
 Next, the diameter $d_{\text{ip}}$ at the inflection point, the upper scaling factor $a$, the inflection slope $s_{\text{ip}}$, and the basal parameters $c_1$ and $c_0$ follow analytically:
 \begin{align*}
-d_{\text{ip}} &= \frac{32.0 + 0.80 \cdot 0.1119}{1 + 0.1119} = \qty{28.8600}{cm}, \\
-a &= \frac{28.8600 - 0.80}{(24.0 - 3.9392)^{0.6017}} = 4.6178, \\
-s_{\text{ip}} &= -4.6178 \cdot 0.6017 \cdot (24.0 - 3.9392)^{0.6017 - 1} = -0.8416, \\
-c_1 &= \frac{-0.8416}{0.2919 \cdot 3.9392^{0.2919 - 1}} = -7.6121, \\
-c_0 &= 28.8600 - (-7.6121) \cdot 3.9392^{0.2919} = \qty{40.2179}{cm}.
+d_{\text{ip}} &= \frac{32.0 + 0.80 \cdot 0.0916}{1 + 0.0916} = \qty{29.3818}{cm}, \\
+a &= \frac{29.3818 - 0.80}{(24.0 - 3.9392)^{0.6571}} = 3.9841, \\
+s_{\text{ip}} &= -3.9841 \cdot 0.6571 \cdot (24.0 - 3.9392)^{0.6571 - 1} = -0.9362, \\
+c_1 &= \frac{-0.9362}{0.8740 \cdot 3.9392^{0.8740 - 1}} = -1.2731, \\
+c_0 &= 29.3818 - (-1.2731) \cdot 3.9392^{0.8740} = \qty{33.6012}{cm}.
 \end{align*}
-Substituting these parameters into the analytical volume integrals yields the basal ($[0, H_{\text{ip}}]$) and upper ($[H_{\text{ip}}, H]$) segment volumes:
+Substituting these parameters into the analytical volume integrals (\cref{eq:vol_low,eq:vol_up}) for the basal segment $[0, 3.9392]\,\unit{m}$ and the upper segment $[3.9392, 24.0]\,\unit{m}$ yields:
 \begin{align*}
-V_{\text{low}} &= \frac{\pi}{40\,000}\Bigg[40.2179^2 \cdot 3.9392 \\
-               &\quad + \frac{2 \cdot 40.2179 \cdot (-7.6121) \cdot 3.9392^{1.2919}}{1.2919} \\
-               &\quad + \frac{(-7.6121)^2 \cdot 3.9392^{1.5838}}{1.5838}\Bigg] = \qty{0.3068}{m^3}, \\[4pt]
-V_{\text{up}}  &= \frac{\pi}{40\,000}\Bigg[0.80^2 \cdot (24.0 - 3.9392) \\
-               &\quad + \frac{2 \cdot 4.6178 \cdot 0.80 \cdot (24.0 - 3.9392)^{1.6017}}{1.6017} \\
-               &\quad + \frac{4.6178^2 \cdot (24.0 - 3.9392)^{2.2034}}{2.2034}\Bigg] = \qty{0.6082}{m^3}.
+V_{\text{low}}(0, 3.9392) &= \frac{\pi}{40\,000}\Biggl[33.6012^2 \cdot 3.9392 \\
+&\quad + \frac{2 \cdot 33.6012 \cdot (-1.2731)}{1.8740} \cdot 3.9392^{1.8740} \\
+&\quad + \frac{(-1.2731)^2}{2.7480} \cdot 3.9392^{2.7480}\Biggr] = \qty{0.3045}{m^3}, \\[6pt]
+V_{\text{up}}(3.9392, 24.0) &= \frac{\pi}{40\,000}\Biggl[0.80^2 \cdot 20.0608 \\
+&\quad + \frac{2 \cdot 3.9841 \cdot 0.80}{1.6571} \cdot 20.0608^{1.6571} \\
+&\quad + \frac{3.9841^2}{2.3142} \cdot 20.0608^{2.3142}\Biggr] = \qty{0.6007}{m^3},
 \end{align*}
-Summing both segments gives a total over-bark stem volume of:
+giving a total over-bark stem volume of:
 \begin{equation*}
-V_{\text{ob}} = V_{\text{low}} + V_{\text{up}} = 0.3068 + 0.6082 = \qty{0.9150}{m^3}.
+V_{\text{ob}} = V_{\text{low}} + V_{\text{up}} = 0.3045 + 0.6007 = \qty{0.9052}{m^3}.
 \end{equation*}
+Evaluating the upper segment ($h \ge H_{\text{ip}}$) yields the baseline upper-stem diameter predictions and the analytical merchantable height ($d_{\text{target}} = \qty{7.0}{cm}$):
+\begin{align*}
+d_{\text{1pt}}(7.2) &= 3.9841 \cdot (24.0 - 7.2)^{0.6571} + 0.80 = \qty{26.24}{cm}, \\
+d_{\text{1pt}}(7.0) &= 3.9841 \cdot (24.0 - 7.0)^{0.6571} + 0.80 = \qty{26.44}{cm}, \\
+h_{\text{1pt}}(7.0) &= 24.0 - \left(\frac{7.0 - 0.80}{3.9841}\right)^{\!1 / 0.6571} = \qty{22.24}{m}.
+\end{align*}
+Integrating up to $h_{\text{1pt}}(7.0) = \qty{22.24}{m}$ via \cref{eq:vol_up} (with $H - 22.24 = \qty{1.76}{m}$) yields the upper merchantable segment volume:
+\begin{multline*}
+V_{\text{up}}(3.9392, 22.24) = \frac{\pi}{40\,000}\Biggl[0.80^2 \cdot (22.24 - 3.9392) \\
+- \frac{2 \cdot 3.9841 \cdot 0.80}{1.6571} \cdot \left(1.76^{1.6571} - 20.0608^{1.6571}\right) \\
+- \frac{3.9841^2}{2.3142} \cdot \left(1.76^{2.3142} - 20.0608^{2.3142}\right)\Biggr] = \qty{0.5976}{m^3},
+\end{multline*}
+and thus a merchantable over-bark volume ($d \ge \qty{7.0}{cm}$) of:
+\begin{multline*}
+V_{\text{merch}} = V_{\text{low}}(0, 3.9392) + V_{\text{up}}(3.9392, 22.24) \\
+= 0.3045 + 0.5976 = \qty{0.9021}{m^3}.
+\end{multline*}
 
 \paragraph{2. Two-Point Calibration ($H$, $d_r$, and $d_{0.3H}$):}
-
-When $d_{0.3H} = \qty{26.8}{cm}$ is additionally available, the form quotient is $q_{0.3} = 26.8 / 33.30 = 0.8048$. Inserting the two-point coefficients for \texttt{PiAb} from \cref{tab:coeffs_2pt} ($\gamma = (-17.3262, -1.9630, 0.1407, 29.4127)$) yields the adjusted basal exponent:
+When $d_{0.3H} = \qty{26.8}{cm}$ is additionally available at $h_2 = \qty{7.2}{m}$ ($h_2 / H = 0.30$), inserting $\kappa_{0,0.3} = -0.2548$ and $(\gamma_0, \gamma_1) = (18.8517, -5.6111)$ from \cref{tab:coeffs_2pt} yields the shrinkage weight $w_2$, the effective upper target diameter $d_{2,\text{eff}}$, and the adjusted basal exponent $c_2$:
 \begin{align*}
-c_2 &= \operatorname{logit}^{-1}\!\Big(-17.3262 - 1.9630 \ln(25.0) \\
-    &\quad + 0.1407 \ln(34.30) + 29.4127 \cdot 0.8048\Big) \\
-    &= \operatorname{logit}^{-1}(0.5241) = 0.6281.
+w_2 &= 0.20 + 0.80\,\operatorname{logit}^{-1}(-0.2548) = 0.5493, \\
+d_{2,\text{eff}} &= 0.5493 \cdot 26.8 + (1 - 0.5493) \cdot 26.24 = \qty{26.55}{cm}, \\
+c_2 &= 0.12 + 0.78\,\operatorname{logit}^{-1}\!\big(18.8517 - 5.6111 \ln(1 + 24.0)\big) \\
+    &= 0.12 + 0.78\,\operatorname{logit}^{-1}(0.7903) = 0.6566.
 \end{align*}
-Since $\qty{1.3}{m} < H_{\text{ip}} \le \qty{7.2}{m}$, the upper segment is anchored at $(h_2, d_{0.3H}) = (7.2, 26.8)$ via $a(b) = (d_{0.3H} - d_t)/(H - h_2)^b$, while $C^1$-continuity at $H_{\text{ip}}$ determines $d_{\text{ip}}(b) = a(b)(H - H_{\text{ip}})^b + d_t$ and $s_{\text{ip}}(b) = -a(b)b(H - H_{\text{ip}})^{b-1}$. Requiring the basal segment $d_{\text{low}}(h) = c_0(b) + c_1(b)h^{c_2}$ to pass strictly through $(1.3, \text{DBH})$ defines the root-finding condition $f(b) = 0$:
+Since $h_1 = \qty{1.3}{m} < H_{\text{ip}} < h_2 = \qty{7.2}{m}$, the upper exponent $b$ is found via bisection by anchoring the upper segment at $(h_2, d_{2,\text{eff}}) = (\qty{7.2}{m}, \qty{26.55}{cm})$ with $a(b) = (26.55 - 0.80)/(24.0 - 7.2)^b$ and solving the $C^1$-coupled basal boundary condition at breast height (\cref{eq:continuity_1,eq:continuity_2}):
 \begin{equation*}
-f(b) = d_{\text{ip}}(b) + \frac{s_{\text{ip}}(b)}{c_2 H_{\text{ip}}^{c_2 - 1}}\left(1.3^{c_2} - H_{\text{ip}}^{c_2}\right) - \text{DBH} = 0.
+c_0(b) + c_1(b) \cdot 1.3^{0.6566} - 32.0 = 0,
 \end{equation*}
-Substituting the numerical values gives:
+which yields $b = 0.5905$. Back-substituting $b$ gives the remaining profile parameters:
 \begin{align*}
-f(b) &= \underbrace{\frac{26.8 - 0.80}{(24.0 - 7.2)^b}(24.0 - 3.9392)^b + 0.80}_{d_{\text{ip}}(b)} \\
-     &\quad - \underbrace{\frac{26.8 - 0.80}{(24.0 - 7.2)^b} b (24.0 - 3.9392)^{b - 1}}_{-s_{\text{ip}}(b)} \\
-     &\quad \cdot \frac{1.3^{0.6281} - 3.9392^{0.6281}}{0.6281 \cdot 3.9392^{0.6281 - 1}} - 32.0 = 0.
+a &= \frac{26.55 - 0.80}{(24.0 - 7.2)^{0.5905}} = 4.8658, \\
+d_{\text{ip}} &= 4.8658 \cdot (24.0 - 3.9392)^{0.5905} + 0.80 = \qty{29.3894}{cm}, \\
+s_{\text{ip}} &= -4.8658 \cdot 0.5905 \cdot (24.0 - 3.9392)^{0.5905 - 1} = -0.8404, \\
+c_1 &= \frac{-0.8404}{0.6566 \cdot 3.9392^{0.6566 - 1}} = -2.0500, \\
+c_0 &= 29.3894 - (-2.0500) \cdot 3.9392^{0.6566} = \qty{34.4383}{cm}.
 \end{align*}
-Solving $f(b) = 0$ on $b \in [0.05, 1.80]$ via bisection yields $b = 0.5563$ (with $f(0.05) = -4.24 < 0$ and $f(1.80) = +19.86 > 0$). From $b = 0.5563$, the remaining profile parameters follow directly:
+Evaluating the analytical volume integrals (\cref{eq:vol_low,eq:vol_up}) with these parameters gives:
 \begin{align*}
-a &= \frac{26.8 - 0.80}{(24.0 - 7.2)^{0.5563}} = 5.4115, \\
-d_{\text{ip}} &= 5.4115 \cdot (24.0 - 3.9392)^{0.5563} + 0.80 = \qty{29.4967}{cm}, \\
-s_{\text{ip}} &= -5.4115 \cdot 0.5563 \cdot (24.0 - 3.9392)^{0.5563 - 1} = -0.7958, \\
-c_1 &= \frac{-0.7958}{0.6281 \cdot 3.9392^{0.6281 - 1}} = -2.1097, \\
-c_0 &= 29.4967 - (-2.1097) \cdot 3.9392^{0.6281} = \qty{34.4876}{cm}.
+V_{\text{low}}(0, 3.9392) &= \frac{\pi}{40\,000}\Biggl[34.4383^2 \cdot 3.9392 \\
+&\quad + \frac{2 \cdot 34.4383 \cdot (-2.0500)}{1.6566} \cdot 3.9392^{1.6566} \\
+&\quad + \frac{(-2.0500)^2}{2.3132} \cdot 3.9392^{2.3132}\Biggr] = \qty{0.3054}{m^3}, \\[6pt]
+V_{\text{up}}(3.9392, 24.0) &= \frac{\pi}{40\,000}\Biggl[0.80^2 \cdot 20.0608 \\
+&\quad + \frac{2 \cdot 4.8658 \cdot 0.80}{1.5905} \cdot 20.0608^{1.5905} \\
+&\quad + \frac{4.8658^2}{2.1810} \cdot 20.0608^{2.1810}\Biggr] = \qty{0.6368}{m^3},
 \end{align*}
-Evaluating the analytical volume integrals with these updated parameters gives $V_{\text{low}} = \qty{0.3060}{m^3}$ and $V_{\text{up}} = \qty{0.6616}{m^3}$, resulting in a refined total over-bark volume of:
+resulting in a refined total over-bark volume of:
 \begin{equation*}
-V_{\text{ob}} = 0.3060 + 0.6616 = \qty{0.9676}{m^3}.
+V_{\text{ob}} = 0.3054 + 0.6368 = \qty{0.9422}{m^3}.
+\end{equation*}
+
+\paragraph{3. Fixed-Height Two-Point Calibration ($H$, $d_r$, and $d_7$):}
+If instead an upper-stem diameter $d_7 = \qty{27.0}{cm}$ is measured at the fixed height $h_2 = \qty{7.0}{m}$ ($h_2 / H = 7.0 / 24.0 = 0.2917$), substituting $\kappa_{0,7} = -0.6942$, $\kappa_{1,7} = 8.3181$, and $(\delta_0, \delta_1) = (21.2940, -6.5171)$ from \cref{tab:coeffs_d7} yields:
+\begin{align*}
+w_2 &= 0.20 + 0.80\,\operatorname{logit}^{-1}\!\big(-0.6942 + 8.3181\,(0.2917 - 0.30)\big) \\
+    &= 0.20 + 0.80\,\operatorname{logit}^{-1}(-0.7632) = 0.4543, \\[4pt]
+d_{2,\text{eff}} &= 0.4543 \cdot 27.0 + (1 - 0.4543) \cdot 26.44 = \qty{26.69}{cm}, \\[4pt]
+c_2 &= 0.12 + 0.78\,\operatorname{logit}^{-1}\!\big(21.2940 - 6.5171 \ln(1 + 24.0)\big) \\
+    &= 0.12 + 0.78\,\operatorname{logit}^{-1}(0.3163) = 0.5712.
+\end{align*}
+Anchoring the upper segment at $(h_2, d_{2,\text{eff}}) = (\qty{7.0}{m}, \qty{26.69}{cm})$ with $a(b) = (26.69 - 0.80)/(24.0 - 7.0)^b$ and solving the $C^1$-coupled basal boundary condition at breast height (\cref{eq:continuity_1,eq:continuity_2}),
+\begin{equation*}
+c_0(b) + c_1(b) \cdot 1.3^{0.5712} - 32.0 = 0,
+\end{equation*}
+via bisection gives $b = 0.5833$. Back-substituting $b$ yields the remaining profile parameters:
+\begin{align*}
+a &= \frac{26.69 - 0.80}{(24.0 - 7.0)^{0.5833}} = 4.9598, \\
+d_{\text{ip}} &= 4.9598 \cdot (24.0 - 3.9392)^{0.5833} + 0.80 = \qty{29.3172}{cm}, \\
+s_{\text{ip}} &= -4.9598 \cdot 0.5833 \cdot (24.0 - 3.9392)^{0.5833 - 1} = -0.8298, \\
+c_1 &= \frac{-0.8298}{0.5712 \cdot 3.9392^{0.5712 - 1}} = -2.6156, \\
+c_0 &= 29.3172 - (-2.6156) \cdot 3.9392^{0.5712} = \qty{35.0361}{cm}.
+\end{align*}
+Integrating both segments analytically (\cref{eq:vol_low,eq:vol_up}) produces:
+\begin{align*}
+V_{\text{low}}(0, 3.9392) &= \frac{\pi}{40\,000}\Biggl[35.0361^2 \cdot 3.9392 \\
+&\quad + \frac{2 \cdot 35.0361 \cdot (-2.6156)}{1.5712} \cdot 3.9392^{1.5712} \\
+&\quad + \frac{(-2.6156)^2}{2.1424} \cdot 3.9392^{2.1424}\Biggr] = \qty{0.3056}{m^3}, \\[6pt]
+V_{\text{up}}(3.9392, 24.0) &= \frac{\pi}{40\,000}\Biggl[0.80^2 \cdot 20.0608 \\
+&\quad + \frac{2 \cdot 4.9598 \cdot 0.80}{1.5833} \cdot 20.0608^{1.5833} \\
+&\quad + \frac{4.9598^2}{2.1666} \cdot 20.0608^{2.1666}\Biggr] = \qty{0.6378}{m^3},
+\end{align*}
+yielding a total over-bark volume of:
+\begin{equation*}
+V_{\text{ob}} = 0.3056 + 0.6378 = \qty{0.9434}{m^3},
+\end{equation*}
+and an analytical merchantable height ($d_{\text{target}} = \qty{7.0}{cm}$) of:
+\begin{equation*}
+h(7.0) = 24.0 - \left(\frac{7.0 - 0.80}{4.9598}\right)^{\!1 / 0.5833} = \qty{22.53}{m}.
 \end{equation*}
 
 \section{Discussion and Conclusion}
 
-Extending the composite power taper formulation introduced for \textit{Picea abies} \citep{Kindermann2026taper} to 13 European tree species and species groups, the presented model resolves key limitations of conventional taper equations by combining $C^1$-continuity across the root-flare inflection point $H_{\text{ip}}$ with closed-form analytical volume integration and species-specific apical boundary conditions ($d_{t,\max}$). Unlike models that freeze one-point shape exponents when calibrating against upper-stem measurements, fitting a dedicated logit model for $c_2$ conditioned on the form quotient $q_{0.3} = d_{0.3H}/d_r$ eliminates systematic volume bias in two-point applications while intersecting both $(1.3, \text{DBH})$ and $(0.3H, d_{0.3H})$ strictly.
+By extending the composite power taper formulation introduced for \textit{Picea abies} \citep{Kindermann2026taper} to 20 tree species and species groups, the presented framework combines $C^1$-continuity across the root-flare inflection point $H_{\text{ip}}$ with closed-form analytical volume integration and species-specific apical boundary conditions ($d_{t,\max}$). Rather than introducing heavily parameterised shape equations that risk amplifying local stem irregularities, structural form deviations, or non-monotonic curve crossings, conditioning a centred shrinkage weight $w_2$ and basal exponent $c_2$ on only three ($d_{0.3H}$) or four ($d_7$) parameters per two-point mode resolves size-dependent bias across all 20 species. At the same time, this formulation guarantees that a larger upper-stem diameter always produces a strictly larger stem volume ($\partial V / \partial d_2 > 0$) for any given height and basal reference diameter, while maintaining close agreement between in-sample and five-fold cross-validated error dispersion.
 
-Combining Tukey's biweight weighting with sample-size-adaptive $L_2$ regularisation ($\lambda \propto n_{\text{eff}}^{-1}$) ensures robust parameter estimates for large datasets ($n > 15\,000$) while preventing overfitting and single-tree leverage in species with smaller sample sizes ($n < 300$). Furthermore, bounding the inverse height predictor at $\max(1.3, H)$ and scaling the reference anchor height $h_1$ below $\qty{1.6}{m}$ guarantees smooth, singularity-free extrapolation down to juvenile seedlings without altering predictions for merchantable timber.
+While three-segment polynomial taper formulations partition the stem at two join points to capture basal root flare, mid-stem convexity, and upper-crown taper separately \citep[e.g.,][]{MaxBurkhart1976}, they require additional transition and shape parameters that are difficult to identify reliably across smaller species samples under one- or two-point inventory inputs. As shown in the preceding analysis for \textit{Picea abies} \citep{Kindermann2026taper}, retaining unadjusted one-point shape exponents in a two-segment model can induce minor opposing diameter trends between $0.3H$ and $0.65H$. Re-calibrating dedicated two-point parameters together with centred shrinkage blending resolves this mid-to-upper stem volume bias without introducing a third segment or additional join-point equations.
 
-In the inflection-point parameterisation (\cref{tab:coeffs_1pt}), individual estimates reach the imposed optimisation boundaries for certain species---specifically the upper limit $\alpha_{\text{ip}} = 20.0$ in \textit{Pinus sylvestris} (\texttt{PiSy}) and \textit{Fraxinus} spp.\ (\texttt{FrSp}), as well as $\beta_{\text{ip}} = 1.15$ in \textit{Pseudotsuga menziesii} (\texttt{PsMe}), \textit{Pinus cembra} (\texttt{PiCe}), and \textit{Quercus} spp.\ (\texttt{QuSp}). This behaviour reflects structural collinearity in power-law inflection models when the morphological transition between basal root flare and the upper stem is gradual or weakly pronounced: for large $\alpha_{\text{ip}}$ and small $\beta_{\text{ip}}$, $H_{\text{ip}}(H) \approx \alpha_{\text{ip}}\beta_{\text{ip}} H$ reduces smoothly to a nearly linear proportion of tree height. Imposing box constraints alongside $\alpha_{\text{ip}}\beta_{\text{ip}} \le 0.85$ prevents parameter drift in weakly curved basal profiles while preserving $C^1$-continuity and full predictive accuracy across all tree sizes.
+To benchmark the biological plausibility and extrapolation behaviour of the proposed composite taper model against established Central European volume and taper equations, predicted true Hohenadl form factors ($f_{0.1H}$) for \textit{Picea abies} (\texttt{PiAb}) were compared across tree heights up to $H = \qty{40}{m}$ with four widely used reference formulations (\cref{fig:form_factors_comparison}): (i) the one-point stem-wood form factor functions of \citet{Pollanschuetz1974} and \citet{Schieler1988} ($\text{DBH} \ge \qty{5}{cm}$), (ii) the merchantable-wood ($d \ge \qty{7}{cm}$) volume equation of \citet{Kennel1973}, (iii) the two-point stem-wood form factor function incorporating $d_{0.3H}$ by \citet{Braun1969} ($\text{DBH} \ge \qty{10.6}{cm}$), and (iv) the B-spline stem taper model \texttt{rBDAT} \citep{Kublin2003} using $\text{DBH}$ and $d_7$ ($H \ge \qty{10}{m}$).
 
-It is important to note that the reported residual standard deviations ($\sigma_{V,1} = 0.0615\text{--}0.0961$ and $\sigma_{V,2} = 0.0469\text{--}0.0791$; \cref{tab:coeffs_1pt,tab:coeffs_2pt}) reflect pure model error derived from section-wise measurements of felled trees \citep{Didion2024sectionWiseStemDiametersText}, where predictor variables are known with high precision. When applying the model to standing trees in operational forest inventories, total prediction uncertainty increases due to additional random and systematic measurement errors in the input variables \citep{Berger2012,Luoma2017}. While $\text{DBH}$ can be measured with high repeatability using contact callipers or diameter tapes, tree height ($H$) and particularly upper-stem diameters ($d_{0.3H}$) measured remotely via optical instruments (e.g., hypsometers, Spiegelrelaskop, or optical dendrometers) are substantially more error-prone due to crown occlusion, stem lean, and sightline geometry \citep{Berger2012}. Error propagation and Monte Carlo studies for the Austrian National Forest Inventory and comparable taper applications demonstrate that measurement uncertainty in $d_{0.3H}$ represents the largest single contributor to individual-tree volume variance under two-point calibration, increasing relative total volume standard deviations to approximately $\qty{11}{\percent}$ \citep{Berger2014}. Consequently, while two-point calibration substantially improves accuracy when $d_{0.3H}$ is measured reliably, its operational advantage over the parsimonious one-point model diminishes if upper-stem measurement errors are large \citep{AriasRodil2017}.
+When interpreting these comparisons, two methodological differences between the reference equations and the present framework must be considered. First, whereas the present model was parameterised on Swiss sectional stem diameter data \citep{Didion2024sectionWiseStemDiametersText}, the reference equations originate from distinct regional calibration datasets across Austria \citep{Pollanschuetz1974,Schieler1988,Braun1969}, southern Germany \citep{Kennel1973}, and Germany \citep{Kublin2003}. Second, whereas \citet{Assmann1961} defined standing stem volume from ground level ($h = \qty{0}{m}$) to avoid arbitrary variations in cutting height or terrain slope, the equations of \citet{Pollanschuetz1974}, \citet{Schieler1988}, and \citet{Braun1969} follow the classical mensurational convention of defining stem wood above the felling cut \citep{Prodan1965} without specifying an exact stump height. For a consistent comparison in \cref{fig:form_factors_comparison}, the present model was therefore integrated above a nominal stump height of $\qty{0.3}{m}$ ($V(0.3, H)$) when compared against \citet{Pollanschuetz1974,Schieler1988} and \citet{Braun1969}, and from ground level ($V(0, H)$) when compared against \texttt{rBDAT} (with stump height set to $\qty{0}{m}$) and \citet{Kennel1973}, illustrating the flexibility of the analytical sectional integral $V(z_1, z_2)$ in accommodating both standing-stock and above-stump volume definitions.
 
-To illustrate the combined effect of model and measurement uncertainty numerically for the worked example tree (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$; \cref{sec:worked_example}), first-order error propagation ($\sigma_{\text{tot}}^2 = \sigma_{\text{mod}}^2 + \sum_i (\mathrm{d}V / \mathrm{d}x_i)^2 \sigma_{x_i}^2$) was evaluated using illustrative standing-tree measurement standard deviations representative of operational forest inventories ($\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, and $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$; cf.\ \citealp{Berger2012,Berger2014}). For two-point calibration, the total derivative with respect to height ($\mathrm{d}V / \mathrm{d}H = \partial V / \partial H + 0.3\,d'(0.3H)\,\partial V / \partial d_{0.3H}$) accounts for the fact that an error $\Delta H$ in total tree height shifts the nominal sighting height $0.3(H + \Delta H)$ along the tapering stem, whereas the additional vertical positioning error when aiming at $0.3H$ ($\Delta h_{0.3}$) is implicitly absorbed into the effective upper-stem diameter error $\sigma_{d_{0.3H}}$. As summarised in \cref{tab:error_propagation}, height uncertainty dominates predictor error under one-point calibration ($\mathrm{d}V / \mathrm{d}H = \qty{0.0378}{m^3\,m^{-1}}$), yielding a total uncertainty of $\sigma_{\text{tot}} = \qty{0.0723}{m^3}$ ($\qty{7.9}{\percent}$). Under two-point calibration, the direct height effect ($\partial V / \partial H = \qty{0.0252}{m^3\,m^{-1}}$) and the opposing diameter shift at $0.3H$ ($\qty{-0.0250}{m^3\,m^{-1}}$) virtually cancel out ($\mathrm{d}V / \mathrm{d}H \approx \qty{0.0002}{m^3\,m^{-1}}$), but the high sensitivity to upper-stem diameter error ($\partial V / \partial d_{0.3H} = \qty{0.0868}{m^3\,cm^{-1}}$) inflates propagated measurement uncertainty to $\qty{10.9}{\percent}$ and total uncertainty to $\qty{12.2}{\percent}$. Consequently, two-point calibration outperforms one-point calibration in standing-tree applications only when upper-stem diameter errors are kept small (here $\sigma_{d_{0.3H}} \lesssim \qty{0.5}{cm}$), such as with high-precision optical dendrometers or terrestrial laser scanning \citep{AriasRodil2017}.
+Despite the independent calibration datasets, the present one-point and $d_{0.3H}$ calibrations closely match both the magnitude and slenderness stratification of \citet{Pollanschuetz1974,Schieler1988} and \citet{Braun1969} across mature timber ($H > \qty{15}{m}$). At smaller dimensions, however, the present formulation transitions smoothly without the visible kink at the $\text{DBH} = \qty{10.5}{cm}$ transition between \citet{Schieler1988} and \citet{Pollanschuetz1974} (evident in the $\text{HD}_{0.1H} = 35$ trajectory near $H = \qty{5}{m}$) and extends continuously below the $\text{DBH} = \qty{10.6}{cm}$ lower domain limit of \citet{Braun1969}. Similarly, analytical integration up to the $\qty{7.0}{cm}$ top diameter limit captures the sharp merchantable-wood drop-off to zero as the stem base falls below $\qty{7.0}{cm}$. Unlike \citet{Kennel1973}, where all slenderness curves decline along a bundled path in small trees and the three slenderness classes $\text{HD}_{0.1H} \in \{65, 100, 150\}$ converge above $H = \qty{20}{m}$, the present model separates the slenderness trajectories across both the size-threshold drop-off and mature heights. By contrast, whereas \texttt{rBDAT} \citep{Kublin2003} shows an upward drift in $f_{0.1H}$ as trees grow taller ($H \to \qty{40}{m}$), particularly in stocky stems ($\text{HD}_{0.1H} = 35$), conditioning the shrinkage weight $w_2$ on relative sighting height ($7.0/H$) in the present $d_7$ model keeps the form factor trajectories nearly level across tall trees, consistent with the unbiased height residuals across the entire observed height range (\cref{fig:residuals_h}).
 
-\begin{table}[htbp]
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=.95\textwidth]{form_factors_comparison_piab.pdf}
+  \caption{Comparison of predicted true Hohenadl form factors $f_{0.1H}$ for Norway spruce (\textit{Picea abies}, \texttt{PiAb}) across total tree heights up to $H = \qty{40}{m}$ and upper-stem slenderness ratios $\text{HD}_{0.1H} = 90\,H / (d_{0.1H} - d_t) \in \{35, 65, 100, 150\}$ (with $H$ in $\unit{m}$ and $d$ in $\unit{cm}$) between established Central European models (left column) and the present analytical taper model (right column): (top) one-point stem wood above stump ($h \ge \qty{0.3}{m}$, $\text{DBH} \ge \qty{5}{cm}$) vs.\ \citet{Pollanschuetz1974,Schieler1988}, (second row) one-point merchantable wood ($d \ge \qty{7}{cm}$) vs.\ \citet{Kennel1973}, (third row) two-point stem wood above stump ($h \ge \qty{0.3}{m}$, $\text{DBH} \ge \qty{5}{cm}$) with $d_{0.3H}$ vs.\ \citet{Braun1969}, and (bottom) two-point total stem wood ($h \ge \qty{0}{m}$, $H \ge \qty{10}{m}$) with $d_7$ vs.\ \texttt{rBDAT} \citep{Kublin2003}. In the two lower rows, solid curves represent the one-point baseline upper diameter ($d_{2,\text{1pt}}$), whereas dashed and dotted curves illustrate upper-stem form variations of $+\qty{8}{\percent}$ and $-\qty{8}{\percent}$, respectively.}
+  \label{fig:form_factors_comparison}
+\end{figure*}
+
+Comparing the two upper-stem measurement protocols demonstrates that both relative ($d_{0.3H}$, $\sigma_{V,0.3} = 0.0310\text{--}0.0696$) and fixed-height ($d_7$, $\sigma_{V,7} = 0.0248\text{--}0.0699$) calibrations achieve low, unbiased model errors across the entire height range (\cref{fig:residuals_h}). Because upper-stem diameter measurements in standing-tree inventories are subject to substantial sighting and instrument errors \citep{Berger2012,Berger2014,AriasRodil2017} and a parsimonious power-law profile cannot flexibly reproduce every local stem irregularity, shrinkage towards the one-point baseline represents a deliberate bias--variance trade-off: it prevents local form anomalies and measurement noise from distorting whole-stem volume, at the cost of dampening rather than fully transferring genuine individual stem-form deviations.
+
+To illustrate the combined effect of model and instrument-specific measurement uncertainty numerically for the worked example tree (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$, $d_7 = \qty{27.0}{cm}$; \cref{sec:worked_example}), first-order error propagation ($\sigma_{\text{tot}}^2 = \sigma_{\text{mod}}^2 + \sum_i (\partial V_{\text{ob}} / \partial x_i)^2 \sigma_{x_i}^2$) was evaluated using typical field measurement standard deviations reported for standing-tree inventories \citep{Berger2012,Berger2014,Luoma2017}: $\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$ (optical relascope), and $\sigma_{d_7} = \qty{0.5}{cm}$ (telescopic pole calliper), together with the species-specific full-range model dispersions $\sigma_{V,1}$ and $\sigma_{V,0.3}$ and the $H \ge \qty{10.0}{m}$ dispersion $\sigma_{V,7}$ (noting that in \textit{Picea abies}, the full-range and $H \ge \qty{10.0}{m}$ dispersions differ by less than $0.001$).
+
+As summarised in \cref{tab:error_propagation}, although incorporating $d_{0.3H}$ halves the intrinsic model error ($\sigma_{\text{mod}}$ drops from $\qty{6.9}{\percent}$ to $\qty{3.4}{\percent}$), high optical sighting noise ($\sigma_{d_{0.3H}} = \qty{1.2}{cm}$) raises propagated measurement error to $\qty{7.0}{\percent}$, leaving total uncertainty ($\qty{7.7}{\percent}$) nearly unchanged relative to the one-point baseline ($\qty{8.0}{\percent}$) even with shrinkage dampening. By contrast, mechanical pole-calliper measurement of $d_7$ ($\sigma_{d_7} = \qty{0.5}{cm}$) limits propagated measurement uncertainty to $\qty{3.7}{\percent}$ and reduces total volume uncertainty to $\qty{5.0}{\percent}$, demonstrating a substantial operational precision gain when upper-stem measurements can be taken mechanically.
+
+\begin{table*}[htbp]
 \centering
 \small
-\caption{First-order error propagation for the worked example (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$) assuming standing-tree measurement standard deviations of $\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, and $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$, including the indirect height-induced shift of the $0.3H$ measurement position.}
+\caption{First-order error propagation for the worked example (\textit{Picea abies}, $H = \qty{24.0}{m}$, $\text{DBH} = \qty{32.0}{cm}$, $d_{0.3H} = \qty{26.8}{cm}$, $d_7 = \qty{27.0}{cm}$) assuming standing-tree measurement standard deviations of $\sigma_{\text{DBH}} = \qty{0.3}{cm}$, $\sigma_H = \qty{0.8}{m}$, $\sigma_{d_{0.3H}} = \qty{1.2}{cm}$ (optical relascope), and $\sigma_{d_7} = \qty{0.5}{cm}$ (telescopic pole calliper).}
 \label{tab:error_propagation}
 \begin{tabular}{l cccc}
 \toprule
 Mode & $V_{\text{ob}}$ & $\sigma_{\text{mod}}$ & $\sigma_{\text{meas}}$ & $\sigma_{\text{tot}}$ \\
      & (\unit{m^3}) & (\unit{m^3}) & (\unit{m^3}) & (\unit{m^3}) \\
 \midrule
-1-point & 0.9150 & 0.0630 (\qty{6.9}{\percent}) & 0.0356 (\qty{3.9}{\percent}) & 0.0723 (\qty{7.9}{\percent}) \\
-2-point & 0.9676 & 0.0542 (\qty{5.6}{\percent}) & 0.1054 (\qty{10.9}{\percent}) & 0.1185 (\qty{12.2}{\percent}) \\
+1-point & 0.9052 & 0.0623 (\qty{6.9}{\percent}) & 0.0363 (\qty{4.0}{\percent}) & 0.0721 (\qty{8.0}{\percent}) \\
+2-point ($d_{0.3H}$, optical) & 0.9422 & 0.0318 (\qty{3.4}{\percent}) & 0.0655 (\qty{7.0}{\percent}) & 0.0728 (\qty{7.7}{\percent}) \\
+2-point ($d_7$, calliper) & 0.9434 & 0.0320 (\qty{3.4}{\percent}) & 0.0353 (\qty{3.7}{\percent}) & 0.0476 (\qty{5.0}{\percent}) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Overall, the unified analytical formulation and parameter sets provide a computationally efficient, flexible, and unbiased tool for forest inventories, biomass assessments, and individual-tree growth simulators requiring seamless stem taper, merchantable height, and over- or under-bark volume predictions across all developmental stages.
+Overall, the unified analytical formulation and parsimonious parameter sets provide a computationally efficient, flexible, and unbiased tool for forest inventories, biomass assessments, and individual-tree growth simulators requiring seamless stem taper, merchantable height, and over- or under-bark volume predictions across all developmental stages and inventory measurement protocols.
 
 \section*{Acknowledgements and Declarations}
 
-Gratitude is extended to M.~Didion, A.~Herold, E.~Th{\"u}rig, and all contributors at the Swiss Federal Institute for Forest, Snow and Landscape Research (WSL) and the Experimental Forest Management (EFM) project for compiling and providing open access to the section-wise stem diameter dataset \citep{Didion2024sectionWiseStemDiametersText,Didion2024sectionWiseStemDiametersData}. Thanks are also due to the developers and communities behind the free and open-source software ecosystem---including GNU/Linux, GNU Emacs, \LaTeX{}, the Julia programming language \citep{Julia-2017}, and its packages \texttt{DataFrames.jl} \citep{juliaDataframes}, \texttt{Distributions.jl} \citep{JSSv098i16}, \texttt{GLM.jl} \citep{juliaGLM}, \texttt{LsqFit.jl} \citep{juliaLsqFit}, \texttt{Optim.jl} \citep{juliaOptim}, \texttt{Interpolations.jl} \citep{juliaInterpolations}, and \texttt{Integrals.jl} \citep{juliaIntegrals}---which provided the computing, analysis, and typesetting environment for this work.
+Gratitude is extended to M.~Didion, A.~Herold, E.~Th{\"u}rig, and all contributors at the Swiss Federal Institute for Forest, Snow and Landscape Research (WSL) and the Experimental Forest Management (EFM) network for compiling and providing open access to the sectional stem diameter dataset \citep{Didion2024sectionWiseStemDiametersText,Didion2024sectionWiseStemDiametersData}. Thanks are also due to the developers and communities behind the free and open-source software ecosystem (including GNU/Linux, GNU Emacs, \LaTeX{}, the Julia programming language \citep{Julia-2017}, and its packages \texttt{DataFrames.jl} \citep{juliaDataframes}, \texttt{Distributions.jl} \citep{JSSv098i16}, \texttt{GLM.jl} \citep{juliaGLM}, \texttt{LsqFit.jl} \citep{juliaLsqFit}, \texttt{Optim.jl} \citep{juliaOptim}, \texttt{Roots.jl}, \texttt{Interpolations.jl} \citep{juliaInterpolations}, and \texttt{Integrals.jl} \citep{juliaIntegrals}), which provided the computing, analysis, and typesetting environment for this work.
 
 During the preparation of this work, a large language model (Google Gemini) was used to assist with programming, mathematical derivations and verification, English language editing, and \LaTeX{} formatting.
 
-\begin{thebibliography}{99}
-
-\bibitem[Arias-Rodil et~al.(2017)]{AriasRodil2017}
-Arias-Rodil, M., Di{\'e}guez-Aranda, U., \& Burkhart, H.~E. (2017).
-\newblock Effects of Measurement Error in Total Tree Height and Upper-Stem Diameter on Stem Volume Prediction.
-\newblock \emph{Forest Science}, 63(3), 250--260, \doi{10.5849/FS-2016-087}.
-
-\bibitem[Berger et~al.(2012)]{Berger2012}
-Berger, A., Gschwantner, T., Gabler, K., \& Schadauer, K. (2012).
-\newblock Analysis of tree measurement errors in the Austrian National Forest Inventory.
-\newblock \emph{Austrian Journal of Forest Science}, 129(3--4), 153--181.
-
-\bibitem[Berger et~al.(2014)]{Berger2014}
-Berger, A., Gschwantner, T., McRoberts, R.~E., \& Schadauer, K. (2014).
-\newblock Effects of Measurement Errors on Individual Tree Stem Volume Estimates for the Austrian National Forest Inventory.
-\newblock \emph{Forest Science}, 60(1), 14--24, \doi{10.5849/forsci.12-164}.
-  
-\bibitem[Besan{\c{c}}on et~al.(2021)]{JSSv098i16}
-Besan{\c{c}}on, M., Papamarkou, T., Anthoff, D., Arslan, A., Byrne, S., Lin, D., \& Pearson, J. (2021).
-\newblock \texttt{Distributions.jl}: Definition and Modeling of Probability Distributions in the JuliaStats Ecosystem.
-\newblock \emph{Journal of Statistical Software}, 98(16), 1--30, \doi{10.18637/jss.v098.i16}.
-
-\bibitem[Bezanson et~al.(2017)]{Julia-2017}
-Bezanson, J., Edelman, A., Karpinski, S., \& Shah, V.~B. (2017).
-\newblock Julia: A fresh approach to numerical computing.
-\newblock \emph{SIAM Review}, 59(1), 65--98, \doi{10.1137/141000671}.
-
-\bibitem[Bouchet-Valat \& Kami{\'n}ski(2023)]{juliaDataframes}
-Bouchet-Valat, M., \& Kami{\'n}ski, B. (2023).
-\newblock \texttt{DataFrames.jl}: Flexible and Fast Tabular Data in Julia.
-\newblock \emph{Journal of Statistical Software}, 107(4), 1--32, \doi{10.18637/jss.v107.i04}.
-
-\bibitem[Didion et~al.(2024a)]{Didion2024sectionWiseStemDiametersText}
-Didion, M., Herold, A., Th{\"u}rig, E., Topuz, S., Vulovic, Z., Abegg, M., Nitzsche, J., Stillhard, J., \& Glatthorn, J. (2024a).
-\newblock A dataset of 40'000 trees with section-wise measured stem diameter and branch volume from across Switzerland.
-\newblock \emph{Scientific Data}, 11, 476, \doi{10.1038/s41597-024-03336-7}.
-
-\bibitem[Didion et~al.(2024b)]{Didion2024sectionWiseStemDiametersData}
-Didion, M., Herold-Bonardi, A., Th{\"u}rig, E., Topuz, S., Vulovic, Z., Abegg, M., Nitzsche, J., Stillhard, J., \& Glatthorn, J. (2024b).
-\newblock A dataset of 40000 trees with section-wise measured stem diameter and length and volume of branches from across Switzerland.
-\newblock EnviDat, \doi{10.16904/envidat.486}.
-
-\bibitem[JuliaMath(2024)]{juliaInterpolations}
-JuliaMath (2024).
-\newblock \texttt{Interpolations.jl}: Fast, Continuous Interpolation in Julia.
-\newblock GitHub repository: \url{https://github.com}.
-
-\bibitem[JuliaNLSolvers(2025)]{juliaLsqFit}
-JuliaNLSolvers (2025).
-\newblock \texttt{LsqFit.jl}: Least-Squares Fitting in Julia.
-\newblock GitHub repository: \url{https://github.com}.
-
-\bibitem[JuliaStats(2025)]{juliaGLM}
-JuliaStats (2025).
-\newblock \texttt{GLM.jl}: Generalized Linear Models in Julia.
-\newblock GitHub repository: \url{https://github.com}.
-
-\bibitem[Kindermann(2025)]{Kindermann2025volume}
-Kindermann, G. (2025).
-\newblock Estimating the stem volume of a tree by using section wise measured diameters.
-\newblock \emph{ResearchGate}, \doi{10.13140/RG.2.2.33121.83041}.
-
-\bibitem[Kindermann(2026)]{Kindermann2026taper}
-Kindermann, G. (2026).
-\newblock An Analytical Stem Taper Model across Tree Sizes with Exact Fitting under Flexible Measurement Protocols.
-\newblock \emph{ResearchGate}.
-
-\bibitem[Luoma et~al.(2017)]{Luoma2017}
-Luoma, V., Saarinen, N., Wulder, M.~A., White, J.~C., Vastaranta, M., Holopainen, M., \& Hyypp{\"a}, J. (2017).
-\newblock Assessing Precision in Conventional Field Measurements of Individual Tree Attributes.
-\newblock \emph{Forests}, 8(2), 38, \doi{10.3390/f8020038}.
-
-\bibitem[Mogensen \& Riseth(2018)]{juliaOptim}
-Mogensen, P.~K., \& Riseth, A.~N. (2018).
-\newblock Optim: A mathematical optimization package for Julia.
-\newblock \emph{Journal of Open Source Software}, 3(24), 615, \doi{10.21105/joss.00615}.
-
-\bibitem[R{\"o}ssler(2008)]{roessler2008}
-R{\"o}ssler, G. (2008).
-\newblock Rindenabzug richtig bemessen.
-\newblock \emph{Forstzeitung}, 119(4), 10--11.
-
-\bibitem[SciML(2024)]{juliaIntegrals}
-SciML (2024).
-\newblock \texttt{Integrals.jl}: A Common Interface for Quadrature and Numerical Integration in Julia.
-\newblock GitHub repository: \url{https://github.com}.
-
-\end{thebibliography}
+\printbibliography[heading=bibintoc, title={References}]
 
 \end{document}
+
